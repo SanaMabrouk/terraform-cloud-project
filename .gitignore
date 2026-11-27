@@ -1,0 +1,36 @@
+# --- Terraform: local working files and STATE (state can contain secrets) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Terraform plans (can contain sensitive values) ---
+tfplan
+*.tfplan
+plan.txt
+
+# --- Variable files: ignored by default... ---
+*.tfvars
+*.tfvars.json
+# ...except the committed, NON-secret ones:
+!*.tfvars.example
+!environments/*/terraform.tfvars
+
+# --- Secrets and local env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
