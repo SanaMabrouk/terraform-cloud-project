@@ -1,0 +1,11 @@
+# Keep the build context small and never send secrets or local builds into the image.
+node_modules
+.next
+.git
+.env
+.env*.local
+npm-debug.log*
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md

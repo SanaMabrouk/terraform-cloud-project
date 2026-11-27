@@ -1,0 +1,42 @@
+# Local environment only: reproduces "app container + PostgreSQL" on your laptop.
+# In AWS, PostgreSQL is RDS and the container is started by the EC2 user_data.
+#
+#   cp .env.example .env        (then set a password)
+#   docker compose up --build   -> http://localhost:3000  (or the WEB_PORT set in .env)
+
+services:
+  db:
+    image: postgres:16-alpine # same major version as the RDS instance we will create
+    environment:
+      POSTGRES_DB: phones
+      POSTGRES_USER: phones
+      # Read from .env (git-ignored): no password committed, even for local use.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Bound to localhost only, port 5433 to avoid clashing with a local Postgres.
+      # Only needed if you run `npm run dev` outside Docker.
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phones -d phones"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    image: phone-catalog:local
+    hostname: phone-catalog-local # what os.hostname() returns (on EC2: --hostname "$(hostname)")
+    environment:
+      DATABASE_URL: postgres://phones:${POSTGRES_PASSWORD}@db:5432/phones
+      IMDS_DISABLED: "true" # not on EC2: skip the instance metadata lookup
+    ports:
+      # Host port configurable via WEB_PORT in .env (default 3000) in case 3000 is taken.
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy # start the app only once Postgres accepts connections
+
+volumes:
+  pgdata:
