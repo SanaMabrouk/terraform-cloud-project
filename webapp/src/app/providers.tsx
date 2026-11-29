@@ -3,6 +3,7 @@
 import { NextUIProvider } from "@nextui-org/react";
 import { ThemeProvider } from "next-themes";
 import { useRouter } from "next/navigation";
+import { StoreProvider } from "@/components/store/store-context";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -11,7 +12,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <NextUIProvider navigate={router.push}>
       {/* next-themes toggles the "dark" class on <html> and remembers the choice in localStorage */}
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
       </ThemeProvider>
     </NextUIProvider>
   );

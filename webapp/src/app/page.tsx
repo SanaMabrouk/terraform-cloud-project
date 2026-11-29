@@ -1,85 +1,76 @@
-import { Card, CardBody, Chip, Navbar, NavbarBrand, NavbarContent } from "@nextui-org/react";
-import { PhoneCard } from "@/components/phone-card";
-import { PhoneForm } from "@/components/phone-form";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { getInstanceInfo } from "@/lib/instance";
-import { listPhones, type Phone } from "@/lib/phones";
+import { Card, CardBody } from "@nextui-org/react";
+import { Crumbs } from "@/components/crumbs";
+import { Filters } from "@/components/store/filters";
+import { BrandStrip, ResultsPagination, SortSelect } from "@/components/store/catalog-toolbar";
+import { ProductCard } from "@/components/store/product-card";
+import { getFacets, listPhones, parseFilters } from "@/lib/phones";
+import type { Facets, Phone } from "@/lib/types";
 
-// CRITICAL for the load-balancing demo: render on EVERY request, on the instance that
-// receives it. Without this, Next.js would pre-render the page once at build time and
-// every instance would show the same (build machine) hostname and a frozen phone list.
-export const dynamic = "force-dynamic";
+type Props = { searchParams: Record<string, string | string[] | undefined> };
 
-export default async function Home() {
-  const instance = await getInstanceInfo();
+export default async function CatalogPage({ searchParams }: Props) {
+  const filters = parseFilters(searchParams);
 
-  let phones: Phone[] = [];
-  let dbError: string | null = null;
+  let result: { items: Phone[]; total: number; page: number; pageCount: number } | null = null;
+  let facets: Facets | null = null;
   try {
-    phones = await listPhones();
+    [result, facets] = await Promise.all([listPhones(filters), getFacets(filters)]);
   } catch (err) {
-    // The page still renders (hostname is visible) even if the database is down.
-    console.error("[page] cannot load phones:", (err as Error).message);
-    dbError = "The database is unreachable right now. The list will come back automatically.";
+    // The page still renders (header, served-by bar) even if the database is down.
+    console.error("[catalog] cannot load products:", (err as Error).message);
   }
 
   return (
-    <>
-      <Navbar isBordered maxWidth="xl">
-        <NavbarBrand>
-          <span className="text-xl font-bold">📱 Phone Catalog</span>
-        </NavbarBrand>
-        <NavbarContent justify="end">
-          <ThemeToggle />
-        </NavbarContent>
-      </Navbar>
+    <main className="mx-auto flex max-w-screen-xl flex-col gap-6 px-6 py-6">
+      <Crumbs items={[{ label: "Home", href: "/" }, { label: "Phones" }]} />
 
-      <main className="mx-auto flex max-w-screen-xl flex-col gap-6 px-6 py-8">
-        {/* Which server answered: refresh the page behind the ALB to watch this change. */}
-        <Card shadow="sm" className="border border-primary-200 bg-primary-50/40">
-          <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-small text-default-500">Served by host</p>
-              <p className="font-mono text-2xl font-bold" data-testid="hostname">
-                {instance.hostname}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Chip variant="flat" color="primary">
-                Instance: {instance.instanceId ?? "local"}
-              </Chip>
-              <Chip variant="flat" color="secondary">
-                AZ: {instance.availabilityZone ?? "n/a"}
-              </Chip>
-            </div>
+      {!result || !facets ? (
+        <Card className="border border-danger-200 bg-danger-50/40">
+          <CardBody className="text-danger">
+            The catalog is unreachable right now (database unavailable). It will come back automatically.
           </CardBody>
         </Card>
+      ) : (
+        <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
+          <Filters facets={facets} filters={filters} />
 
-        <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-          <aside>
-            <PhoneForm />
-          </aside>
+          {/* min-w-0: lets this grid column shrink below its content's width, so the scrolling
+              brand strip scrolls inside the column instead of pushing the grid off-screen */}
+          <section className="flex min-w-0 flex-col gap-5" aria-label="Products">
+            <div>
+              <h1 className="text-2xl font-bold">Phones</h1>
+              <p className="mt-1 text-small text-default-500">
+                Find the phone that fits you: compare brands, colours and prices, and grab a deal.
+              </p>
+            </div>
 
-          <section className="flex flex-col gap-4">
-            <h2 className="text-lg font-semibold">
-              Catalog <span className="text-default-400">({phones.length})</span>
-            </h2>
-            {dbError ? (
-              <Card className="border border-danger-200 bg-danger-50/40">
-                <CardBody className="text-danger">{dbError}</CardBody>
+            <BrandStrip brands={facets.brands.map((b) => b.name)} selected={filters.brands} />
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-small">
+                <strong>{result.total}</strong> {result.total === 1 ? "result" : "results"}
+              </p>
+              <SortSelect value={filters.sort} />
+            </div>
+
+            {result.items.length === 0 ? (
+              <Card shadow="none" className="border border-default-200">
+                <CardBody className="py-12 text-center text-default-500">
+                  No phone matches these filters. Try removing one.
+                </CardBody>
               </Card>
-            ) : phones.length === 0 ? (
-              <p className="text-default-500">No phones yet: add the first one.</p>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {phones.map((p) => (
-                  <PhoneCard key={p.id} phone={p} />
+                {result.items.map((p) => (
+                  <ProductCard key={p.id} phone={p} />
                 ))}
               </div>
             )}
+
+            <ResultsPagination page={result.page} pageCount={result.pageCount} />
           </section>
         </div>
-      </main>
-    </>
+      )}
+    </main>
   );
 }

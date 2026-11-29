@@ -31,6 +31,10 @@ services:
     environment:
       DATABASE_URL: postgres://phones:${POSTGRES_PASSWORD}@db:5432/phones
       IMDS_DISABLED: "true" # not on EC2: skip the instance metadata lookup
+      # First admin account, created on first start if none exists (values from the git-ignored .env).
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD (12+ characters) in .env}
+      COOKIE_SECURE: "false" # plain HTTP on localhost
     ports:
       # Host port configurable via WEB_PORT in .env (default 3000) in case 3000 is taken.
       - "127.0.0.1:${WEB_PORT:-3000}:3000"

@@ -1,23 +1,29 @@
-# Phone Catalog: Next.js demo app for the Terraform / AWS project
+# phonehub: Next.js demo store for the Terraform / AWS project
 
-A minimal full-stack **Next.js 14** application used as the workload of the Terraform + CI/CD
-project. A single page:
+A full-stack **Next.js 14** phone store used as the workload of the Terraform + CI/CD project.
 
-- shows **which server answered** (`os.hostname()`, plus EC2 instance ID and Availability Zone),
-  so refreshing behind the Application Load Balancer shows the requests being distributed;
-- lists **phones stored in PostgreSQL** as cards;
-- has a **form to add a phone**: it calls an API route that writes to the DB, then the new phone
-  appears in the list;
-- uses **Tailwind CSS + NextUI** with a **dark / light mode toggle**.
+**Storefront (public)**
+- A **"served by" bar** on every page: `os.hostname()`, EC2 instance ID and Availability Zone, so
+  refreshing behind the Application Load Balancer shows the requests being distributed;
+- **catalog** with search, brand / colour / price / on-sale / in-stock filters with live counts,
+  quick brand buttons, sorting, pagination; every filtered view is a shareable URL;
+- **product page** (price, old price and saving, stock, specifications), **cart** and **wishlist**
+  (kept in the browser; prices and stock always reloaded from the server);
+- Tailwind CSS + NextUI, **dark / light mode**.
 
-No authentication, no payments, no external APIs.
+**Administration (sign-in required)**
+- `/admin`: dashboard (stats) and products table with search;
+- **create, edit, delete** products (full CRUD), with server-side validation.
+
+No payments and no checkout (demo store). No external APIs.
 
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 14.2 (App Router), React 18, TypeScript |
 | UI | Tailwind CSS 3, NextUI 2.6, next-themes |
-| Database | PostgreSQL 16 (Docker locally, Amazon RDS in AWS), `pg` driver |
-| Secrets in AWS | AWS Secrets Manager (RDS-managed master password) |
+| Database | PostgreSQL 16 (Docker locally, Amazon RDS in AWS), `pg` driver, versioned migrations |
+| Auth | Server-side sessions in PostgreSQL, scrypt password hashing (Node built-in crypto) |
+| Secrets in AWS | AWS Secrets Manager (DB password, first admin account) |
 | Packaging | Docker multi-stage image, Next.js `standalone` output |
 
 ---
@@ -28,11 +34,15 @@ Prerequisites: Docker Desktop running.
 
 ```powershell
 cd webapp
-Copy-Item .env.example .env      # then edit .env: set POSTGRES_PASSWORD (and WEB_PORT if 3000 is taken)
+Copy-Item .env.example .env      # then edit .env: POSTGRES_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD (12+), WEB_PORT
 docker compose up --build -d
 ```
 
-Open http://localhost:3000 (or the `WEB_PORT` you chose).
+Open http://localhost:3000 (or the `WEB_PORT` you chose). Admin: http://localhost:3000/admin, sign
+in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from your `.env`.
+
+On first start the app applies the database migrations, adds the demo catalog (21 phones) and
+creates the admin account. To start again from an empty database: `docker compose down -v`.
 
 ```powershell
 docker compose ps                # both services should be "healthy"
@@ -50,13 +60,34 @@ $env:DATABASE_URL="postgres://phones:<password>@127.0.0.1:5433/phones"; $env:IMD
 
 ## 2. Endpoints
 
-| Method + path | Purpose | Touches DB? | Success / failure |
+**Pages**
+
+| Path | Access | Content |
+|---|---|---|
+| `/` | public | Catalog (`?q=&brand=&color=&min=&max=&sale=1&stock=1&sort=&page=`) |
+| `/phones/:id` | public | Product page |
+| `/cart`, `/wishlist` | public | Stored in the browser (localStorage) |
+| `/admin/login` | public | Admin sign-in |
+| `/admin`, `/admin/products/new`, `/admin/products/:id/edit` | **admin** | Dashboard and CRUD forms (redirect to login without a session) |
+
+**API**
+
+| Method + path | Access | Purpose | Responses |
 |---|---|---|---|
-| `GET /` | The phone catalog page (rendered per request) | yes (page still renders if DB is down) | 200 |
-| `GET /api/health` | **ALB target group health check** | **no** | 200 |
-| `GET /api/db` | DB connectivity check (demo, troubleshooting) | yes | 200 / 503 |
-| `GET /api/phones` | List phones (JSON) | yes | 200 / 503 |
-| `POST /api/phones` | Add a phone `{brand, model, storageGb, price}` | yes | 201 / 400 (validation) / 503 |
+| `GET /api/health` | public | **ALB health check**, never touches the DB | 200 |
+| `GET /api/db` | public | DB connectivity check (demo) | 200 / 503 |
+| `GET /api/phones` | public | Search with the same filters as the catalog, or `?ids=1,2,3` | 200 / 503 |
+| `GET /api/phones/:id` | public | One product | 200 / 400 / 404 / 503 |
+| `POST /api/phones` | **admin** | Create | 201 / 400 / 401 / 403 / 503 |
+| `PUT /api/phones/:id` | **admin** | Replace all editable fields | 200 / 400 / 401 / 403 / 404 / 503 |
+| `DELETE /api/phones/:id` | **admin** | Delete | 204 / 401 / 403 / 404 / 503 |
+| `POST /api/auth/login` | public | `{email, password}` → session cookie | 200 / 400 / 401 / 403 / 429 / 503 |
+| `POST /api/auth/logout` | public | Deletes the session | 200 |
+| `GET /api/auth/me` | public | Current admin | 200 / 401 |
+
+Product fields: `brand`, `model`, `color`, `storageGb`, `price`, `compareAtPrice` (old price,
+optional, must be higher than `price`: shows the Sale badge), `stock`, `description`, `imageUrl`
+(optional, `https://` only; otherwise a drawing of the phone in its colour is shown).
 
 ## 3. Configuration (runtime environment variables only)
 
@@ -66,7 +97,10 @@ $env:DATABASE_URL="postgres://phones:<password>@127.0.0.1:5433/phones"; $env:IMD
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | – | yes | RDS endpoint, port, database name |
 | `DB_SECRET_ARN` | – | yes | ARN of the RDS-managed secret holding username/password |
 | `DB_SSL` | – | `true` | Verified TLS to RDS |
-| `AWS_REGION` | – | yes | Region of the secret (e.g. `eu-west-3`) |
+| `AWS_REGION` | – | yes | Region of the secrets (`us-east-1` in AWS Academy Learner Lab) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | yes (`.env`) | – | First admin account, created once if none exists |
+| `ADMIN_SECRET_ARN` | – | yes | Secret `{"email": "...", "password": "..."}` for the first admin account |
+| `COOKIE_SECURE` | `false` | `false` until the ALB serves HTTPS, then `true` | `Secure` flag of the session cookie |
 | `IMDS_DISABLED` | `true` | – | Skip EC2 metadata lookup when not on EC2 |
 | `POSTGRES_PASSWORD`, `WEB_PORT` | yes (`.env`) | – | docker compose only |
 
@@ -221,7 +255,12 @@ experimental: { serverComponentsExternalPackages: ["pg", "@aws-sdk/client-secret
   must listen on all interfaces, otherwise the ALB → container traffic is refused. This does
   **not** change `os.hostname()`.
 - `ADD …/global-bundle.pem` + `NODE_EXTRA_CA_CERTS`: Node trusts the Amazon RDS certificate authority
-  so TLS to RDS is verified. These are public certificates, not secrets.
+  so TLS to RDS is verified. These are public certificates, not secrets. The file goes into the
+  existing `/etc/ssl/certs` directory: a first version used `ADD --chmod=444` into a new
+  `/app/certs` directory, which left that directory unreadable for the non-root `node` user
+  ("Ignoring extra certs … Permission denied" in the logs). Locally nothing broke (no TLS), but on
+  AWS every RDS connection would have failed certificate verification. Fixed and verified: the
+  `node` user reads all 114 certificates.
 - `USER node`: the process does not run as root (least privilege, even inside the container).
 - `HEALTHCHECK` on `/api/health`: `docker ps` shows healthy/unhealthy (same endpoint as the ALB).
 - `.dockerignore` excludes `node_modules`, `.next`, `.git` and **`.env`**: smaller build context, and
@@ -266,6 +305,50 @@ docker compose up --build -d
 | DB restarted | recovers automatically, no app restart |
 | `X-Powered-By` header | absent |
 
+### Step 9: From a single page to a store with admin and CRUD (version 2)
+
+**What / how**
+
+| Area | Files | What was added |
+|---|---|---|
+| Database | `src/lib/migrations.ts`, `src/lib/db.ts` | **Versioned migrations** (`schema_migrations` table): new product columns (colour, old price, stock, description, image URL, `updated_at`) with `CHECK` constraints, `admin_users`, `admin_sessions`, demo catalog. First admin created from config |
+| Products | `src/lib/phones.ts`, `src/lib/types.ts` | Filters, facet counts, sorting, pagination, CRUD queries, validation |
+| Auth | `src/lib/auth.ts`, `src/lib/password.ts`, `src/lib/rate-limit.ts`, `src/lib/http.ts` | Login, server-side sessions, admin guard, CSRF check, login rate limit |
+| API | `src/app/api/phones/**`, `src/app/api/auth/**` | REST CRUD and auth endpoints (section 2) |
+| Storefront | `src/app/page.tsx`, `src/app/phones/[id]`, `src/app/cart`, `src/app/wishlist`, `src/components/store/*` | Header with search, category bar, filters, brand buttons, sort, pagination, product page, cart, wishlist |
+| Admin | `src/app/admin/**`, `src/components/admin/*` | Login page, dashboard, products table, create/edit form with live preview, delete confirmation |
+
+**Why each design decision**
+
+| Decision | Reason |
+|---|---|
+| Versioned migrations, each in a transaction, under an advisory lock | The schema evolves (v1 → v2) without manual SQL; every environment and every instance converges to the same schema; a failed migration is rolled back entirely. The local database kept its existing phones |
+| Demo catalog inserted with `WHERE NOT EXISTS` | Idempotent: never duplicates a product that already exists |
+| **Server-side sessions** (random 256-bit token; only its SHA-256 stored in the DB) | Logout really revokes the session (tested: the old cookie is refused). A stolen database doesn't contain usable tokens. A stateless JWT can't be revoked before it expires |
+| Cookie `HttpOnly` + `SameSite=Strict` (+ `Secure` with HTTPS) | JavaScript can't read the token (XSS), and the browser never sends it from another site (CSRF) |
+| Origin check on every state-changing request | CSRF defence in depth; tested: a request with a foreign `Origin` gets 403 |
+| **scrypt** password hashing with a random salt, constant-time comparison | Slow and memory-hard against brute force; built into Node (no dependency) |
+| Same error and same timing for "unknown email" and "wrong password" | Doesn't reveal which accounts exist |
+| Login rate limit: 10 attempts per IP per 15 minutes | Makes password guessing impractical (tested: the 11th attempt gets 429) |
+| First admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD` locally, `ADMIN_SECRET_ARN` in AWS | No password in Git or in the image; created only if no admin exists, never overwritten |
+| Each admin page and each write API checks the session itself | No reliance on hidden links or on middleware (Next.js 14 middleware has advisories, see section 7) |
+| Filters in the URL, rendered on the server | Shareable/bookmarkable views, works with the back button, and the page always reflects the database |
+| All SQL parameterised (`$1, $2…`), `LIKE` wildcards escaped | No SQL injection (tested with `%' OR 1=1 --`) |
+| Cart and wishlist in `localStorage`, reloaded from `GET /api/phones?ids=` | No account needed; prices and stock are always current; deleted products disappear |
+| Image URL restricted to `https://`, otherwise a drawn picture | No mixed content, no broken images, no third-party photos needed |
+| Security headers (`X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) | Basic browser hardening for an internet-facing app |
+| Breadcrumbs through a small client component (`src/components/crumbs.tsx`) | NextUI `Breadcrumbs` inspects its children, which doesn't work across the Server/Client Component boundary (rendered empty). Found and fixed during testing |
+
+**Results**
+
+| Test | Result |
+|---|---|
+| `next build` (types + lint) | OK, 16 routes, all dynamic |
+| Migrations on the existing local DB | v1 to v4 applied in order, existing phones kept, admin account created |
+| Automated API suite (filters, SQL injection, CRUD, validation, auth, CSRF, logout revocation, rate limit, pages, headers) | **50 / 50 passed** |
+| Browser: filters (Apple + On sale → 2 results), cart (2 × iPhone 14 = €1,398.00), wishlist, product page, light/dark | OK, no console errors |
+| Browser: `/admin` without a session | Redirects to `/admin/login` |
+
 ---
 
 ## 5. What the infrastructure must provide (contract for the Terraform phase)
@@ -279,9 +362,11 @@ The app expects the following; each item becomes a Terraform setting:
 | `docker run --hostname "$(hostname)"` | user_data, so the page shows the EC2 hostname |
 | IMDSv2 reachable **from a container** | Launch template `metadata_options { http_tokens = "required", http_put_response_hop_limit = 2 }`, since the container adds one network hop (hop limit 1 would block it) |
 | Read the DB secret | Instance role: `secretsmanager:GetSecretValue` on **that secret's ARN only** (+ `kms:Decrypt` if a customer-managed KMS key is used) |
+| First admin account | A secret `{"email": "...", "password": "..."}` (password generated by Terraform `random_password`), its ARN passed as `ADMIN_SECRET_ARN`; same read permission as the DB secret |
 | Pull the image | Instance role: ECR read-only on the app repository; outbound HTTPS via NAT (or VPC endpoints) |
 | PostgreSQL 16 with TLS | RDS `engine = "postgres"`, `engine_version = "16.x"`, `manage_master_user_password = true`, DB SG allows 5432 **only from the app SG** |
-| Env vars | `DB_HOST`, `DB_PORT`, `DB_NAME=phones`, `DB_SECRET_ARN`, `DB_SSL=true`, `AWS_REGION` passed to `docker run -e …` |
+| Env vars | `DB_HOST`, `DB_PORT`, `DB_NAME=phones`, `DB_SECRET_ARN`, `ADMIN_SECRET_ARN`, `DB_SSL=true`, `COOKIE_SECURE=false` (HTTP ALB), `AWS_REGION` passed to `docker run -e …` |
+| Real client IP for the login rate limit | Nothing to add: the ALB sets `X-Forwarded-For` |
 
 ## 6. Troubleshooting
 
@@ -293,6 +378,9 @@ The app expects the following; each item becomes a Terraform setting:
 | Instance / AZ show `local` / `n/a` on EC2 | IMDS hop limit is 1 (must be 2) or IMDS disabled in the launch template |
 | Every refresh shows the same host on AWS | Normal if only one target is healthy, or if the ALB has stickiness enabled |
 | Target group stays *unhealthy* | Container not started (user_data log: `/var/log/cloud-init-output.log`), wrong port, or SG doesn't allow 3000 from the ALB SG |
+| Admin login: "Invalid email or password" | Credentials differ from the account created on first start (it is never overwritten). Locally: `docker compose down -v` recreates it from `.env` |
+| Admin login: "Too many login attempts" | 10 failures in 15 minutes from your IP; wait, or restart the container (the limit is in memory) |
+| Signed in but immediately signed out on AWS | `COOKIE_SECURE=true` while the ALB serves plain HTTP: the browser drops a `Secure` cookie over HTTP |
 
 ## 7. Known limitations
 
@@ -300,6 +388,11 @@ The app expects the following; each item becomes a Terraform setting:
   (`npm audit`). Mitigations here: image optimizer disabled, no Server Actions, no middleware, no
   rewrites, no i18n. Most of the advisories target those features. For anything beyond a short,
   destroyed-after-use demo, upgrade to a supported major version (the code needs only small changes).
-- No authentication: anyone with the URL can add phones (acceptable for the demo, by design).
-- Schema creation on first request is fine for one table; a real application would use versioned
-  migrations run once by the pipeline.
+- No HTTPS on the ALB (no domain name / ACM certificate in the lab), so the session cookie travels
+  over plain HTTP. With a domain: add an HTTPS listener with an ACM certificate, redirect HTTP to
+  HTTPS, set `COOKIE_SECURE=true`.
+- The login rate limit is kept in memory, per instance (2 to 4 behind the ALB). A shared store
+  (e.g. ElastiCache Redis) would make it global.
+- No checkout or payment (demo store). Single admin role (no customer accounts).
+- Migrations run at application start under a lock. A larger system would run them once, as a
+  dedicated pipeline step, before deploying the new version.

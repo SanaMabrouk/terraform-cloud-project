@@ -31,10 +31,12 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    NODE_EXTRA_CA_CERTS=/app/certs/rds-global-bundle.pem
+    NODE_EXTRA_CA_CERTS=/etc/ssl/certs/rds-global-bundle.pem
 
-# Official Amazon RDS CA bundle (public certificates, not a secret).
-ADD --chmod=444 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /app/certs/rds-global-bundle.pem
+# Official Amazon RDS CA bundle (public certificates, not a secret). Stored in /etc/ssl/certs,
+# an existing world-readable directory: ADD --chmod into a NEW directory also applies the mode
+# to that directory, which the non-root "node" user then cannot open (seen as "Permission denied").
+ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/certs/rds-global-bundle.pem
 
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static

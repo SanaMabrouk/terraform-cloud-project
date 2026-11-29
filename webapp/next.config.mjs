@@ -11,6 +11,21 @@ const nextConfig = {
   // so we turn the optimizer off completely to remove that attack surface.
   images: { unoptimized: true },
 
+  // Browser security headers on every response.
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" }, // no embedding in iframes (clickjacking)
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
+
   experimental: {
     // Keep these as plain Node modules (not bundled by webpack): pg has optional native
     // bindings and the AWS SDK is large; bundling them causes warnings and bigger chunks.

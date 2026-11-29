@@ -1,64 +1,66 @@
 import "server-only";
-import { Pool, type PoolConfig, type QueryResultRow } from "pg";
+import { Pool, type PoolClient, type PoolConfig, type QueryResultRow } from "pg";
 import {
   SecretsManagerClient,
   GetSecretValueCommand,
 } from "@aws-sdk/client-secrets-manager";
+import { MIGRATIONS } from "@/lib/migrations";
+import { hashPassword } from "@/lib/password";
 
 /**
  * Database access layer.
  *
- * Two ways to configure the connection (runtime env vars, never baked into the image):
+ * Configuration (runtime env vars, never baked into the image):
  *  - Local / docker compose:  DATABASE_URL=postgres://user:pass@host:5432/db
  *  - AWS (RDS):               DB_HOST, DB_PORT, DB_NAME, DB_SECRET_ARN, DB_SSL=true, AWS_REGION
- *    The username/password are read from AWS Secrets Manager (the secret RDS creates when
- *    `manage_master_user_password = true`). The EC2 instance role grants read access, so
- *    no password ever appears in Git, Terraform variables, user_data or env vars.
+ *    The username/password are read from AWS Secrets Manager at runtime: no password in Git,
+ *    Terraform variables, user_data or env vars.
+ *
+ * First admin account (created once, only when the admin_users table is empty):
+ *  - Local:  ADMIN_EMAIL + ADMIN_PASSWORD (from the git-ignored .env)
+ *  - AWS:    ADMIN_SECRET_ARN -> secret JSON {"email": "...", "password": "..."}
  */
 
 const PG_INVALID_PASSWORD = "28P01";
-const SCHEMA_LOCK_ID = 727_001; // any constant: serialises schema creation across instances
+const SCHEMA_LOCK_ID = 727_001; // serialises migrations when several instances start together
 
 let poolPromise: Promise<Pool> | null = null;
 let schemaPromise: Promise<void> | null = null;
+let secretsClient: SecretsManagerClient | null = null;
 
-async function readSecret(): Promise<{ user: string; password: string }> {
-  const client = new SecretsManagerClient({ region: process.env.AWS_REGION });
-  const out = await client.send(
-    new GetSecretValueCommand({ SecretId: process.env.DB_SECRET_ARN }),
-  );
-  const secret = JSON.parse(out.SecretString ?? "{}");
-  if (!secret.username || !secret.password) {
-    throw new Error("DB secret is missing username/password fields");
-  }
-  return { user: secret.username, password: secret.password };
+export async function readJsonSecret(secretId: string): Promise<Record<string, unknown>> {
+  secretsClient ??= new SecretsManagerClient({ region: process.env.AWS_REGION });
+  const out = await secretsClient.send(new GetSecretValueCommand({ SecretId: secretId }));
+  return JSON.parse(out.SecretString ?? "{}");
 }
 
 async function buildConfig(): Promise<PoolConfig> {
   const base: PoolConfig = {
-    max: 5, // small pool: each t3.micro instance shares a db.t3.micro (low max_connections)
+    max: 5, // small pool: every instance of the Auto Scaling Group shares one small RDS instance
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000, // fail fast instead of hanging the page
-    // RDS PostgreSQL 15+ forces TLS. rejectUnauthorized=true verifies the server certificate
-    // against Node's CAs + the RDS CA bundle added via NODE_EXTRA_CA_CERTS in the Dockerfile.
+    // RDS PostgreSQL 15+ forces TLS; rejectUnauthorized verifies the certificate against the
+    // RDS CA bundle added with NODE_EXTRA_CA_CERTS in the Dockerfile.
     ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
   };
 
   if (process.env.DATABASE_URL) {
     return { ...base, connectionString: process.env.DATABASE_URL };
   }
-
   if (!process.env.DB_HOST || !process.env.DB_SECRET_ARN) {
     throw new Error("Set DATABASE_URL, or DB_HOST + DB_SECRET_ARN");
   }
-  const { user, password } = await readSecret();
+  const secret = await readJsonSecret(process.env.DB_SECRET_ARN);
+  if (typeof secret.username !== "string" || typeof secret.password !== "string") {
+    throw new Error("DB secret is missing username/password fields");
+  }
   return {
     ...base,
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT ?? 5432),
     database: process.env.DB_NAME ?? "phones",
-    user,
-    password,
+    user: secret.username,
+    password: secret.password,
   };
 }
 
@@ -66,7 +68,7 @@ function getPool(): Promise<Pool> {
   poolPromise ??= buildConfig()
     .then((config) => {
       const pool = new Pool(config);
-      // An idle connection dropped by the server (RDS reboot/failover) must not crash Node.
+      // An idle connection cut by the server (RDS reboot/failover) must not crash Node.
       pool.on("error", (err) => console.error("[db] idle client error:", err.message));
       return pool;
     })
@@ -84,8 +86,8 @@ async function resetPool() {
 }
 
 /**
- * Runs fn with the pool. RDS-managed master passwords are ROTATED automatically (every 7
- * days by default): if authentication fails, re-read the secret once and retry.
+ * Runs fn with the pool. RDS-managed master passwords are rotated automatically: if
+ * authentication fails, re-read the secret once and retry.
  */
 async function withPool<T>(fn: (pool: Pool) => Promise<T>): Promise<T> {
   try {
@@ -101,9 +103,44 @@ async function withPool<T>(fn: (pool: Pool) => Promise<T>): Promise<T> {
   }
 }
 
+async function loadAdminCredentials(): Promise<{ email: string; password: string } | null> {
+  let email: unknown;
+  let password: unknown;
+  if (process.env.ADMIN_SECRET_ARN) {
+    const secret = await readJsonSecret(process.env.ADMIN_SECRET_ARN);
+    email = secret.email;
+    password = secret.password;
+  } else {
+    email = process.env.ADMIN_EMAIL;
+    password = process.env.ADMIN_PASSWORD;
+  }
+  if (typeof email !== "string" || typeof password !== "string") return null;
+  if (!/^[^@\s]+@[^@\s]+$/.test(email) || password.length < 12) {
+    console.error("[db] admin credentials rejected: valid email and a password of 12+ characters required");
+    return null;
+  }
+  return { email: email.trim().toLowerCase(), password };
+}
+
+/** Creates the first admin account if none exists yet. Never overwrites an existing one. */
+async function bootstrapAdmin(client: PoolClient) {
+  const { rows } = await client.query<{ n: number }>("SELECT COUNT(*)::int AS n FROM admin_users");
+  if (rows[0].n > 0) return;
+  const creds = await loadAdminCredentials();
+  if (!creds) {
+    console.warn("[db] no admin account and no admin credentials configured: admin login disabled");
+    return;
+  }
+  await client.query(
+    "INSERT INTO admin_users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING",
+    [creds.email, await hashPassword(creds.password)],
+  );
+  console.log(`[db] admin account created for ${creds.email}`);
+}
+
 /**
- * Creates the table (and demo rows) on first use. Several instances start at the same time
- * behind the ALB, so a Postgres advisory lock makes sure only one of them runs it at once.
+ * Applies pending migrations, then bootstraps the admin account. Instances start at the same
+ * time behind the ALB: a Postgres advisory lock makes them run this one at a time.
  */
 function ensureSchema(): Promise<void> {
   schemaPromise ??= withPool(async (pool) => {
@@ -111,22 +148,29 @@ function ensureSchema(): Promise<void> {
     try {
       await client.query("SELECT pg_advisory_lock($1)", [SCHEMA_LOCK_ID]);
       await client.query(`
-        CREATE TABLE IF NOT EXISTS phones (
-          id          SERIAL PRIMARY KEY,
-          brand       VARCHAR(50)    NOT NULL,
-          model       VARCHAR(80)    NOT NULL,
-          storage_gb  INTEGER        NOT NULL CHECK (storage_gb > 0),
-          price       NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
-          created_at  TIMESTAMPTZ    NOT NULL DEFAULT now()
+        CREATE TABLE IF NOT EXISTS schema_migrations (
+          version    INTEGER     PRIMARY KEY,
+          name       TEXT        NOT NULL,
+          applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
         )`);
-      await client.query(`
-        INSERT INTO phones (brand, model, storage_gb, price)
-        SELECT * FROM (VALUES
-          ('Samsung', 'Galaxy S24', 256, 899.00),
-          ('Google',  'Pixel 8',    128, 699.00),
-          ('Apple',   'iPhone 15',  128, 969.00)
-        ) AS seed(brand, model, storage_gb, price)
-        WHERE NOT EXISTS (SELECT 1 FROM phones)`);
+      const { rows } = await client.query<{ version: number }>("SELECT version FROM schema_migrations");
+      const applied = new Set(rows.map((r) => r.version));
+
+      for (const m of MIGRATIONS) {
+        if (applied.has(m.version)) continue;
+        // One transaction per migration: it is applied completely or not at all.
+        await client.query("BEGIN");
+        try {
+          await client.query(m.sql);
+          await client.query("INSERT INTO schema_migrations (version, name) VALUES ($1, $2)", [m.version, m.name]);
+          await client.query("COMMIT");
+          console.log(`[db] migration ${m.version} applied: ${m.name}`);
+        } catch (err) {
+          await client.query("ROLLBACK");
+          throw err;
+        }
+      }
+      await bootstrapAdmin(client);
     } finally {
       await client.query("SELECT pg_advisory_unlock($1)", [SCHEMA_LOCK_ID]).catch(() => undefined);
       client.release();
@@ -143,7 +187,7 @@ export async function query<R extends QueryResultRow>(text: string, params?: unk
   return withPool((pool) => pool.query<R>(text, params));
 }
 
-/** Cheap connectivity check used by /api/db (does NOT create the schema). */
+/** Cheap connectivity check used by /api/db (does NOT run migrations). */
 export async function ping() {
   const started = Date.now();
   const { rows } = await withPool((pool) =>
