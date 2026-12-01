@@ -38,3 +38,8 @@ output "db_security_group_id" {
   description = "Security group of the database."
   value       = module.security.db_security_group_id
 }
+
+output "logs_bucket_name" {
+  description = "Bucket of the load balancer access logs (empty it before terraform destroy)."
+  value       = module.storage.bucket_name
+}

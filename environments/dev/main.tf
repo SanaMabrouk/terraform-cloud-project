@@ -31,3 +31,11 @@ module "security" {
   create_iam_roles               = var.create_iam_roles
   existing_instance_profile_name = var.existing_instance_profile_name
 }
+
+module "storage" {
+  source = "../../modules/storage"
+
+  project_name = var.project_name
+  environment  = var.environment
+  tags         = local.common_tags
+}

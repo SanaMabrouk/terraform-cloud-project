@@ -6,3 +6,9 @@ provider "aws" {
     tags = local.common_tags
   }
 }
+
+# Cloud Control provider (S3 buckets in the Learner Lab). It has no default_tags:
+# modules receive local.common_tags explicitly.
+provider "awscc" {
+  region = var.aws_region
+}
