@@ -1,0 +1,22 @@
+locals {
+  # CDC §15: tags common to every resource, applied by the provider's default_tags.
+  common_tags = {
+    Project     = var.project_name
+    Environment = var.environment
+    Owner       = var.owner
+    ManagedBy   = "Terraform"
+  }
+}
+
+module "network" {
+  source = "../../modules/network"
+
+  project_name        = var.project_name
+  environment         = var.environment
+  vpc_cidr            = var.vpc_cidr
+  azs                 = var.azs
+  public_subnet_cidrs = var.public_subnet_cidrs
+  app_subnet_cidrs    = var.app_subnet_cidrs
+  db_subnet_cidrs     = var.db_subnet_cidrs
+  single_nat_gateway  = var.single_nat_gateway
+}
