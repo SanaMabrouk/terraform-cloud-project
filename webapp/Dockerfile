@@ -23,6 +23,10 @@ RUN npm run build
 FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
 
+# Security patches: install the Alpine package fixes published after the node:22-alpine
+# image was built (found by the ECR scan on push).
+RUN apk upgrade --no-cache
+
 # HOSTNAME=0.0.0.0 -> the standalone server listens on all interfaces (required in a
 #   container; it does NOT change os.hostname(), which is set with `docker run --hostname`).
 # NODE_EXTRA_CA_CERTS -> Node trusts the Amazon RDS certificate authority, so the TLS
