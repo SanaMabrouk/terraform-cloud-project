@@ -31,6 +31,7 @@ every lab session.
 | 8 | ECR: application image (§6) | `ecr describe-repositories` | `0` | Allowed |
 
 All eight read-only checks passed. One restriction only appeared at `terraform apply` time (see below).
+
 ## Restriction found during block 3B (bootstrap apply)
 
 | What happened | Cause | Fix |
@@ -58,10 +59,3 @@ resource makes is allowed. The application bucket (storage module) uses the same
 - Run `terraform destroy` before ending a session: NAT Gateway and RDS keep consuming the lab credit.
 - Note the lab credit at the start and end of each session for the cost estimate (CDC §5).
 - Hide the account number and email in screenshots used in the report.
-
-**Why `awscc_s3_bucket` and not `aws_s3_bucket`:** the lab's Service Control Policy denies
-`s3:GetBucketObjectLockConfiguration`, which the classic `aws_s3_bucket` resource reads after
-creating a bucket, so the apply failed. The state bucket uses the `awscc` provider (AWS Cloud
-Control API) instead, with every setting declared inline: versioning, encryption, public access
-block, ownership controls and lifecycle. The bucket policy stays an `aws_s3_bucket_policy` (that
-API is allowed). Outside the lab, either resource works.

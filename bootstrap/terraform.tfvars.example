@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. No secret belongs in this file.
+aws_region   = "us-east-1"
+project_name = "phonehub"
+owner        = "Your Name"
