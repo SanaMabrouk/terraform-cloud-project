@@ -1,6 +1,8 @@
 output "bucket_name" {
-  description = "Name of the bucket (empty-bucket script, console)."
+  description = "Name of the bucket, available only once its policy exists (the load balancer checks it can write logs when it is created)."
   value       = awscc_s3_bucket.this.bucket_name
+
+  depends_on = [aws_s3_bucket_policy.this]
 }
 
 output "bucket_arn" {
