@@ -71,3 +71,24 @@ module "database" {
   restore_from_latest_snapshot = var.db_restore_from_snapshot
   secret_recovery_window_days  = 0
 }
+
+module "compute" {
+  source = "../../modules/compute"
+
+  project_name          = var.project_name
+  environment           = var.environment
+  tags                  = local.common_tags
+  app_subnet_ids        = module.network.app_subnet_ids
+  app_security_group_id = module.security.app_security_group_id
+  instance_profile_name = module.security.instance_profile_name
+  target_group_arn      = module.load_balancer.target_group_arn
+  instance_type         = var.instance_type
+  min_size              = var.min_size
+  max_size              = var.max_size
+  image_tag             = var.image_tag
+  db_host               = module.database.db_address
+  db_port               = module.database.db_port
+  db_name               = module.database.db_name
+  db_secret_arn         = module.database.db_secret_arn
+  admin_secret_arn      = module.database.admin_secret_arn
+}

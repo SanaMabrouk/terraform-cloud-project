@@ -59,3 +59,13 @@ output "admin_secret_arn" {
   description = "Secret of the first admin account (read it to sign in to /admin)."
   value       = module.database.admin_secret_arn
 }
+
+output "asg_name" {
+  description = "Auto Scaling Group of the application."
+  value       = module.compute.asg_name
+}
+
+output "image" {
+  description = "Image the instances run."
+  value       = module.compute.image
+}

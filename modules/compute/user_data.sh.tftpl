@@ -1,0 +1,36 @@
+#!/bin/bash
+# Boot script of the application instances. Rendered by Terraform (templatefile), run once
+# as root at first boot. Log: /var/log/phonehub-user-data.log
+set -euo pipefail
+exec > >(tee -a /var/log/phonehub-user-data.log) 2>&1
+
+# Docker from the Amazon Linux 2023 repositories (served from S3: free gateway endpoint).
+dnf install -y docker
+systemctl enable --now docker
+
+# ECR login with the instance role (no stored credential), then pull the exact image.
+# Retried: the first seconds after boot can be too early for the network.
+for attempt in 1 2 3 4 5; do
+  if aws ecr get-login-password --region "${aws_region}" \
+      | docker login --username AWS --password-stdin "${registry}" \
+      && docker pull "${image}"; then
+    break
+  fi
+  echo "ECR not reachable yet (attempt $attempt of 5), retrying in 10 s"
+  sleep 10
+done
+
+# --hostname: the page shows the EC2 host name (load distribution is visible).
+# Passwords are not passed here: the app reads them from Secrets Manager with the role.
+docker run --detach --name phonehub --restart unless-stopped \
+  --publish ${app_port}:3000 \
+  --hostname "$(hostname)" \
+  --env AWS_REGION="${aws_region}" \
+  --env DB_HOST="${db_host}" \
+  --env DB_PORT="${db_port}" \
+  --env DB_NAME="${db_name}" \
+  --env DB_SECRET_ARN="${db_secret_arn}" \
+  --env ADMIN_SECRET_ARN="${admin_secret_arn}" \
+  --env DB_SSL=true \
+  --env COOKIE_SECURE=false \
+  "${image}"
