@@ -51,3 +51,23 @@ module "load_balancer" {
   access_logs_bucket    = module.storage.bucket_name
   access_logs_prefix    = module.storage.alb_log_prefix
 }
+
+
+module "database" {
+  source = "../../modules/database"
+
+  project_name         = var.project_name
+  environment          = var.environment
+  db_subnet_ids        = module.network.db_subnet_ids
+  db_security_group_id = module.security.db_security_group_id
+  instance_class       = var.db_instance_class
+  multi_az             = var.db_multi_az
+  admin_email          = var.admin_email
+
+  # Dev is destroyed after each session: a final snapshot keeps the data and the next
+  # apply restores it; the admin secret is deleted at once so its name can be reused.
+  backup_retention_days        = 1
+  skip_final_snapshot          = false
+  restore_from_latest_snapshot = var.db_restore_from_snapshot
+  secret_recovery_window_days  = 0
+}

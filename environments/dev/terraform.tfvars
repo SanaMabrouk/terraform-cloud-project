@@ -18,3 +18,12 @@ single_nat_gateway = true
 # (docs/lab-capabilities.md). Outside the lab: true.
 create_iam_roles               = false
 existing_instance_profile_name = "LabInstanceProfile"
+
+
+# Database (dev: smallest class, single AZ).
+db_instance_class = "db.t3.micro"
+db_multi_az       = false
+admin_email       = "admin@phonehub.example"
+
+# false only for the very first apply (no snapshot yet); true afterwards.
+db_restore_from_snapshot = false

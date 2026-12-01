@@ -72,3 +72,24 @@ variable "existing_instance_profile_name" {
   description = "Instance profile used when create_iam_roles is false."
   type        = string
 }
+
+
+variable "db_instance_class" {
+  description = "RDS instance class (CDC §18)."
+  type        = string
+}
+
+variable "db_multi_az" {
+  description = "Standby database in a second AZ."
+  type        = bool
+}
+
+variable "admin_email" {
+  description = "E-mail of the store's first admin account."
+  type        = string
+}
+
+variable "db_restore_from_snapshot" {
+  description = "Restore the database from the last final snapshot (true from the second session on)."
+  type        = bool
+}

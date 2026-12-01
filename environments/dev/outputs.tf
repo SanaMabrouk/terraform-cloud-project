@@ -48,3 +48,14 @@ output "alb_url" {
   description = "URL of the application."
   value       = module.load_balancer.alb_url
 }
+
+
+output "db_address" {
+  description = "Database host name (private: resolvable only inside the VPC)."
+  value       = module.database.db_address
+}
+
+output "admin_secret_arn" {
+  description = "Secret of the first admin account (read it to sign in to /admin)."
+  value       = module.database.admin_secret_arn
+}
