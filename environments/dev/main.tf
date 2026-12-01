@@ -20,3 +20,14 @@ module "network" {
   db_subnet_cidrs     = var.db_subnet_cidrs
   single_nat_gateway  = var.single_nat_gateway
 }
+
+module "security" {
+  source = "../../modules/security"
+
+  project_name = var.project_name
+  environment  = var.environment
+  vpc_id       = module.network.vpc_id
+
+  create_iam_roles               = var.create_iam_roles
+  existing_instance_profile_name = var.existing_instance_profile_name
+}

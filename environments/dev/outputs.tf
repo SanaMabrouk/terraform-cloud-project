@@ -22,3 +22,19 @@ output "nat_public_ips" {
   description = "Outbound public IP of the private instances."
   value       = module.network.nat_public_ips
 }
+
+#Secuity 
+output "alb_security_group_id" {
+  description = "Security group of the load balancer."
+  value       = module.security.alb_security_group_id
+}
+
+output "app_security_group_id" {
+  description = "Security group of the application instances."
+  value       = module.security.app_security_group_id
+}
+
+output "db_security_group_id" {
+  description = "Security group of the database."
+  value       = module.security.db_security_group_id
+}

@@ -12,3 +12,9 @@ db_subnet_cidrs     = ["10.20.21.0/24", "10.20.22.0/24"]
 
 # Dev: one shared NAT gateway (cost). Prod sets false: one per AZ.
 single_nat_gateway = true
+
+
+# AWS Academy Learner Lab: creating IAM roles is forbidden, the provided profile is used
+# (docs/lab-capabilities.md). Outside the lab: true.
+create_iam_roles               = false
+existing_instance_profile_name = "LabInstanceProfile"

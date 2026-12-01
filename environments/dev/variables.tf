@@ -62,3 +62,13 @@ variable "single_nat_gateway" {
   description = "One shared NAT gateway (true) or one per AZ (false)."
   type        = bool
 }
+#Security group outputs for the load balancer, application instances, and database are defined in modules/security/outputs.tf. The instance profile name output is conditional based on whether IAM roles are created or an existing instance profile is used.
+variable "create_iam_roles" {
+  description = "Create the least-privilege instance role (false in the AWS Academy Learner Lab)."
+  type        = bool
+}
+
+variable "existing_instance_profile_name" {
+  description = "Instance profile used when create_iam_roles is false."
+  type        = string
+}
