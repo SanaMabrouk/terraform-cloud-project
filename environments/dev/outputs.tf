@@ -43,3 +43,8 @@ output "logs_bucket_name" {
   description = "Bucket of the load balancer access logs (empty it before terraform destroy)."
   value       = module.storage.bucket_name
 }
+
+output "alb_url" {
+  description = "URL of the application."
+  value       = module.load_balancer.alb_url
+}

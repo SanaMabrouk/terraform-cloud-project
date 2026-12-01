@@ -39,3 +39,15 @@ module "storage" {
   environment  = var.environment
   tags         = local.common_tags
 }
+
+module "load_balancer" {
+  source = "../../modules/load-balancer"
+
+  project_name          = var.project_name
+  environment           = var.environment
+  vpc_id                = module.network.vpc_id
+  public_subnet_ids     = module.network.public_subnet_ids
+  alb_security_group_id = module.security.alb_security_group_id
+  access_logs_bucket    = module.storage.bucket_name
+  access_logs_prefix    = module.storage.alb_log_prefix
+}
