@@ -27,3 +27,9 @@ admin_email       = "admin@phonehub.example"
 
 # false only for the very first apply (no snapshot yet); true afterwards.
 db_restore_from_snapshot = false
+
+# Compute (CDC §18).
+instance_type = "t3.micro"
+min_size      = 2
+max_size      = 4
+image_tag     = "a0155179de82cfd5eec9d1880806865d86eda5af"

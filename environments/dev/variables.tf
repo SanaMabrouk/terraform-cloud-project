@@ -93,3 +93,23 @@ variable "db_restore_from_snapshot" {
   description = "Restore the database from the last final snapshot (true from the second session on)."
   type        = bool
 }
+
+variable "instance_type" {
+  description = "EC2 instance type (CDC §18)."
+  type        = string
+}
+
+variable "min_size" {
+  description = "Minimum number of instances (CDC §18)."
+  type        = number
+}
+
+variable "max_size" {
+  description = "Maximum number of instances (CDC §18)."
+  type        = number
+}
+
+variable "image_tag" {
+  description = "Application image to run: git commit SHA (the pipeline overrides it with -var)."
+  type        = string
+}
