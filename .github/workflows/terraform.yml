@@ -1,0 +1,135 @@
+# Terraform pipeline (CDC §19).
+#   Pull request to main : fmt -check, then init / validate / plan for dev, test and prod.
+#                          Each plan is published in the run summary and as an artifact.
+#   Push to main         : apply dev -> test -> prod, in sequence. Every apply job waits for a
+#                          manual approval through its GitHub Environment (light for dev,
+#                          mandatory for test and prod) and re-plans from main before applying.
+# Authentication: AWS Academy Learner Lab temporary keys stored as repository secrets
+# (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN), renewed each lab session.
+# The lab forbids the GitHub OIDC role, the preferred option (CDC §19.3).
+name: terraform
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "environments/**"
+      - "modules/**"
+      - ".github/workflows/terraform*.yml"
+  push:
+    branches: [main]
+    paths:
+      - "environments/**"
+      - "modules/**"
+      - ".github/workflows/terraform*.yml"
+  workflow_dispatch: # manual run, e.g. after renewing the lab keys
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.14.6"
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  fmt:
+    name: fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive
+
+  plan:
+    name: plan (${{ matrix.environment }})
+    if: github.event_name == 'pull_request'
+    needs: fmt
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, test, prod]
+    concurrency:
+      group: tfstate-${{ matrix.environment }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: environments/${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AWS credentials (Learner Lab keys from the secret store)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: terraform init -input=false
+
+      - name: terraform validate
+        run: terraform validate -no-color
+
+      - name: terraform plan
+        run: terraform plan -input=false -no-color -lock-timeout=5m -out=tfplan
+
+      # Only the text plan is published: sensitive values show as "(sensitive value)".
+      # The binary tfplan is never uploaded (it would contain them in clear).
+      - name: Publish the plan
+        run: |
+          terraform show -no-color tfplan > plan.txt
+          {
+            echo "## Terraform plan: ${{ matrix.environment }}"
+            echo '```'
+            grep -E '^(Plan:|No changes)' plan.txt || true
+            echo '```'
+            echo '<details><summary>Full plan</summary>'
+            echo
+            echo '```hcl'
+            cat plan.txt
+            echo '```'
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ matrix.environment }}
+          path: environments/${{ matrix.environment }}/plan.txt
+          retention-days: 14
+
+  # Promotion dev -> test -> prod. Only from main (protected branch, CDC §17.1).
+  apply-dev:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: fmt
+    uses: ./.github/workflows/terraform-apply.yml
+    with:
+      environment: dev
+    secrets: inherit
+
+  apply-test:
+    needs: apply-dev
+    uses: ./.github/workflows/terraform-apply.yml
+    with:
+      environment: test
+    secrets: inherit
+
+  apply-prod:
+    needs: apply-test
+    uses: ./.github/workflows/terraform-apply.yml
+    with:
+      environment: prod
+    secrets: inherit
