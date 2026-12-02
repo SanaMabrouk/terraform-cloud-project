@@ -1,0 +1,30 @@
+# Auto Scaling test (CDC 22): capacity changed through Terraform
+
+## Before (01:00)
+min 2 / desired 2 / max 4 / 2 instances (i-0ef9a6664d976f694 us-east-1b, i-0f3efd6aa9b1c5cd6 us-east-1a)
+
+## Change: environments/dev/terraform.tfvars  min_size = 2 -> 3
+terraform plan:
+  # module.compute.aws_autoscaling_group.app will be updated in-place
+      ~ min_size                         = 2 -> 3
+  Plan: 0 to add, 1 to change, 0 to destroy.
+terraform apply tfplan:
+  module.compute.aws_autoscaling_group.app: Modifications complete after 32s
+  Apply complete! Resources: 0 added, 1 changed, 0 destroyed.   (01:00:21)
+
+## After
+min 3 / desired 3 / max 4 / 3 instances
+i-0282d0050e1c5bf08  us-east-1a  InService  healthy (new)
+i-0ef9a6664d976f694  us-east-1b  InService  healthy
+i-0f3efd6aa9b1c5cd6  us-east-1a  InService  healthy
+3 targets healthy at 01:02:16 (1 min 55 s after the apply)
+24 requests to /api/health: 8 ip-10-20-11-149, 8 ip-10-20-11-100, 8 ip-10-20-12-207
+
+## Revert: min_size = 3 -> 2
+terraform plan:  ~ min_size = 3 -> 2   Plan: 0 to add, 1 to change, 0 to destroy.
+terraform apply: Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+aws autoscaling set-desired-capacity --desired-capacity 2   (01:04:23)
+  (min_size alone does not lower an existing desired capacity; the CPU policy would also scale in after ~15 min of low load)
+Activity: Terminating EC2 instance: i-0f3efd6aa9b1c5cd6 ... shrinking the capacity from 3 to 2
+Remaining: i-0282d0050e1c5bf08 us-east-1a, i-0ef9a6664d976f694 us-east-1b
+terraform plan afterwards: No changes.
