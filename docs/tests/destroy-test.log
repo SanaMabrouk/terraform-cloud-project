@@ -1,0 +1,1749 @@
+# Destruction test (CDC 22): terraform destroy of dev, started 2026-12-02 02:03:31
+empty-bucket.ps1: phonehub-dev-logs-7190e866 is empty (22 versions and delete markers removed)
+module.storage.random_id.suffix: Refreshing state... [id=cZDoZg]
+module.database.random_password.admin: Refreshing state... [id=none]
+module.compute.data.aws_region.current: Reading...
+module.compute.data.aws_ami.al2023: Reading...
+module.storage.data.aws_elb_service_account.this: Reading...
+module.storage.data.aws_caller_identity.current: Reading...
+module.compute.data.aws_ecr_repository.app: Reading...
+module.network.aws_eip.nat["us-east-1a"]: Refreshing state... [id=eipalloc-00ec743ada14a2577]
+module.network.data.aws_region.current: Reading...
+module.database.aws_secretsmanager_secret.admin: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-080804d79f03cd68a]
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.data.aws_elb_service_account.this: Read complete after 0s [id=127311923021]
+module.compute.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.database.aws_db_parameter_group.this: Refreshing state... [id=phonehub-dev-postgres16]
+module.storage.awscc_s3_bucket.this: Refreshing state... [id=phonehub-dev-logs-7190e866]
+module.storage.data.aws_caller_identity.current: Read complete after 0s [id=595372157146]
+module.database.aws_secretsmanager_secret_version.admin: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg|terraform-20261201222954114400000002]
+module.compute.data.aws_ecr_repository.app: Read complete after 1s [id=phonehub/webapp]
+module.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-000d209a4fc9822c4]
+module.storage.data.aws_iam_policy_document.this: Reading...
+module.storage.data.aws_iam_policy_document.this: Read complete after 0s [id=124213398]
+module.storage.aws_s3_bucket_policy.this: Refreshing state... [id=phonehub-dev-logs-7190e866]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-0ea55da66da847ae1]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0a3334e93c1e5e16e]
+module.network.aws_route_table.db: Refreshing state... [id=rtb-0b94bbf1527b72322]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-0b1529b08ce089d15]
+module.network.aws_subnet.app["us-east-1b"]: Refreshing state... [id=subnet-0dc90fd92a0f981e0]
+module.network.aws_subnet.public["us-east-1b"]: Refreshing state... [id=subnet-0e45fe2457728b5eb]
+module.network.aws_subnet.app["us-east-1a"]: Refreshing state... [id=subnet-0fc09174c95d930c1]
+module.network.aws_subnet.public["us-east-1a"]: Refreshing state... [id=subnet-0a56eb673d12d3c45]
+module.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100]
+module.network.aws_subnet.db["us-east-1b"]: Refreshing state... [id=subnet-0d95706b6e0c4e8e5]
+module.security.aws_security_group.app: Refreshing state... [id=sg-0682764913c1ae474]
+module.network.aws_subnet.db["us-east-1a"]: Refreshing state... [id=subnet-048b29f5c176ca31a]
+module.security.aws_security_group.db: Refreshing state... [id=sg-04fa699dd084d4a18]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-08a032716461ae3a6]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-0b50114cd31309267]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0686283ea41710a41]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0ea52fd592565d7e2]
+module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0095472e1b9c0ee66]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-008c809df375bb058]
+module.load_balancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669]
+module.network.aws_nat_gateway.this["us-east-1a"]: Refreshing state... [id=nat-07b0a9b13882aa461]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-02461ab74b5da1b90]
+module.network.aws_route_table_association.db["us-east-1b"]: Refreshing state... [id=rtbassoc-0e7e49ccc9d31641d]
+module.network.aws_route_table_association.db["us-east-1a"]: Refreshing state... [id=rtbassoc-08e7ab8322f0f7bda]
+module.network.aws_route_table_association.public["us-east-1a"]: Refreshing state... [id=rtbassoc-06f4d8b25a7bd7fab]
+module.network.aws_route_table_association.public["us-east-1b"]: Refreshing state... [id=rtbassoc-08cff198ec8bdc56d]
+module.network.aws_route_table.app["us-east-1b"]: Refreshing state... [id=rtb-0b8f7d23b3b8e0bf2]
+module.network.aws_route_table.app["us-east-1a"]: Refreshing state... [id=rtb-041c4505b848904b8]
+module.database.aws_db_subnet_group.this: Refreshing state... [id=phonehub-dev-db-subnets]
+module.network.aws_route_table_association.app["us-east-1a"]: Refreshing state... [id=rtbassoc-044a9eb20ff4a4f43]
+module.network.aws_route_table_association.app["us-east-1b"]: Refreshing state... [id=rtbassoc-051f666b0ff3da39a]
+module.network.aws_vpc_endpoint.s3[0]: Refreshing state... [id=vpce-0c6717438d2d7bd0c]
+module.database.aws_db_instance.this: Refreshing state... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q]
+module.load_balancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:listener/app/phonehub-dev-alb/3951cd22eabd9669/f4b587912c78f423]
+module.compute.aws_launch_template.app: Refreshing state... [id=lt-07d570399e3efd631]
+module.compute.aws_autoscaling_group.app: Refreshing state... [id=phonehub-dev-app-asg]
+module.compute.aws_autoscaling_policy.cpu: Refreshing state... [id=phonehub-dev-cpu-target]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.compute.aws_autoscaling_group.app will be destroyed
+  - resource "aws_autoscaling_group" "app" {
+      - arn                              = "arn:aws:autoscaling:us-east-1:595372157146:autoScalingGroup:315d56cd-613f-42cc-a2c2-c9850854c7e5:autoScalingGroupName/phonehub-dev-app-asg" -> null
+      - availability_zones               = [
+          - "us-east-1a",
+          - "us-east-1b",
+        ] -> null
+      - capacity_rebalance               = false -> null
+      - default_cooldown                 = 300 -> null
+      - default_instance_warmup          = 0 -> null
+      - desired_capacity                 = 2 -> null
+      - enabled_metrics                  = [] -> null
+      - force_delete                     = false -> null
+      - force_delete_warm_pool           = false -> null
+      - health_check_grace_period        = 300 -> null
+      - health_check_type                = "ELB" -> null
+      - id                               = "phonehub-dev-app-asg" -> null
+      - ignore_failed_scaling_activities = false -> null
+      - load_balancers                   = [] -> null
+      - max_instance_lifetime            = 0 -> null
+      - max_size                         = 4 -> null
+      - metrics_granularity              = "1Minute" -> null
+      - min_size                         = 2 -> null
+      - name                             = "phonehub-dev-app-asg" -> null
+      - predicted_capacity               = 0 -> null
+      - protect_from_scale_in            = false -> null
+      - service_linked_role_arn          = "arn:aws:iam::595372157146:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling" -> null
+      - suspended_processes              = [] -> null
+      - target_group_arns                = [
+          - "arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100",
+        ] -> null
+      - termination_policies             = [] -> null
+      - vpc_zone_identifier              = [
+          - "subnet-0dc90fd92a0f981e0",
+          - "subnet-0fc09174c95d930c1",
+        ] -> null
+      - wait_for_capacity_timeout        = "10m" -> null
+      - warm_pool_size                   = 0 -> null
+        # (5 unchanged attributes hidden)
+
+      - availability_zone_distribution {
+          - capacity_distribution_strategy = "balanced-best-effort" -> null
+        }
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "default" -> null
+        }
+
+      - instance_refresh {
+          - strategy = "Rolling" -> null
+          - triggers = [] -> null
+
+          - preferences {
+              - auto_rollback                = false -> null
+              - checkpoint_percentages       = [] -> null
+              - max_healthy_percentage       = 100 -> null
+              - min_healthy_percentage       = 50 -> null
+              - scale_in_protected_instances = "Ignore" -> null
+              - skip_matching                = false -> null
+              - standby_instances            = "Ignore" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - launch_template {
+          - id      = "lt-07d570399e3efd631" -> null
+          - name    = "phonehub-dev-app-lt" -> null
+          - version = "1" -> null
+        }
+
+      - tag {
+          - key                 = "Environment" -> null
+          - propagate_at_launch = false -> null
+          - value               = "dev" -> null
+        }
+      - tag {
+          - key                 = "ManagedBy" -> null
+          - propagate_at_launch = false -> null
+          - value               = "Terraform" -> null
+        }
+      - tag {
+          - key                 = "Name" -> null
+          - propagate_at_launch = false -> null
+          - value               = "phonehub-dev-app-asg" -> null
+        }
+      - tag {
+          - key                 = "Owner" -> null
+          - propagate_at_launch = false -> null
+          - value               = "Sana" -> null
+        }
+      - tag {
+          - key                 = "Project" -> null
+          - propagate_at_launch = false -> null
+          - value               = "phonehub" -> null
+        }
+
+      - traffic_source {
+          - identifier = "arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100" -> null
+          - type       = "elbv2" -> null
+        }
+    }
+
+  # module.compute.aws_autoscaling_policy.cpu will be destroyed
+  - resource "aws_autoscaling_policy" "cpu" {
+      - arn                       = "arn:aws:autoscaling:us-east-1:595372157146:scalingPolicy:9d9193c4-0fbd-4e46-924a-390a257beaba:autoScalingGroupName/phonehub-dev-app-asg:policyName/phonehub-dev-cpu-target" -> null
+      - autoscaling_group_name    = "phonehub-dev-app-asg" -> null
+      - cooldown                  = 0 -> null
+      - enabled                   = true -> null
+      - estimated_instance_warmup = 0 -> null
+      - id                        = "phonehub-dev-cpu-target" -> null
+      - min_adjustment_magnitude  = 0 -> null
+      - name                      = "phonehub-dev-cpu-target" -> null
+      - policy_type               = "TargetTrackingScaling" -> null
+      - scaling_adjustment        = 0 -> null
+        # (2 unchanged attributes hidden)
+
+      - target_tracking_configuration {
+          - disable_scale_in = false -> null
+          - target_value     = 50 -> null
+
+          - predefined_metric_specification {
+              - predefined_metric_type = "ASGAverageCPUUtilization" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.compute.aws_launch_template.app will be destroyed
+  - resource "aws_launch_template" "app" {
+      - arn                                  = "arn:aws:ec2:us-east-1:595372157146:launch-template/lt-07d570399e3efd631" -> null
+      - default_version                      = 1 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-07d570399e3efd631" -> null
+      - image_id                             = "ami-000d209a4fc9822c4" -> null
+      - instance_type                        = "t3.micro" -> null
+      - latest_version                       = 1 -> null
+      - name                                 = "phonehub-dev-app-lt" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {
+          - "Name" = "phonehub-dev-app-lt"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-lt"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - update_default_version               = true -> null
+      - user_data                            = "IyEvYmluL2Jhc2gKIyBCb290IHNjcmlwdCBvZiB0aGUgYXBwbGljYXRpb24gaW5zdGFuY2VzLiBSZW5kZXJlZCBieSBUZXJyYWZvcm0gKHRlbXBsYXRlZmlsZSksIHJ1biBvbmNlCiMgYXMgcm9vdCBhdCBmaXJzdCBib290LiBMb2c6IC92YXIvbG9nL3Bob25laHViLXVzZXItZGF0YS5sb2cKc2V0IC1ldW8gcGlwZWZhaWwKZXhlYyA+ID4odGVlIC1hIC92YXIvbG9nL3Bob25laHViLXVzZXItZGF0YS5sb2cpIDI+JjEKCiMgRG9ja2VyIGZyb20gdGhlIEFtYXpvbiBMaW51eCAyMDIzIHJlcG9zaXRvcmllcyAoc2VydmVkIGZyb20gUzM6IGZyZWUgZ2F0ZXdheSBlbmRwb2ludCkuCmRuZiBpbnN0YWxsIC15IGRvY2tlcgpzeXN0ZW1jdGwgZW5hYmxlIC0tbm93IGRvY2tlcgoKIyBFQ1IgbG9naW4gd2l0aCB0aGUgaW5zdGFuY2Ugcm9sZSAobm8gc3RvcmVkIGNyZWRlbnRpYWwpLCB0aGVuIHB1bGwgdGhlIGV4YWN0IGltYWdlLgojIFJldHJpZWQ6IHRoZSBmaXJzdCBzZWNvbmRzIGFmdGVyIGJvb3QgY2FuIGJlIHRvbyBlYXJseSBmb3IgdGhlIG5ldHdvcmsuCmZvciBhdHRlbXB0IGluIDEgMiAzIDQgNTsgZG8KICBpZiBhd3MgZWNyIGdldC1sb2dpbi1wYXNzd29yZCAtLXJlZ2lvbiAidXMtZWFzdC0xIiBcCiAgICAgIHwgZG9ja2VyIGxvZ2luIC0tdXNlcm5hbWUgQVdTIC0tcGFzc3dvcmQtc3RkaW4gIjU5NTM3MjE1NzE0Ni5ka3IuZWNyLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tIiBcCiAgICAgICYmIGRvY2tlciBwdWxsICI1OTUzNzIxNTcxNDYuZGtyLmVjci51cy1lYXN0LTEuYW1hem9uYXdzLmNvbS9waG9uZWh1Yi93ZWJhcHA6YTAxNTUxNzlkZTgyY2ZkNWVlYzlkMTg4MDgwNjg2NWQ4NmVkYTVhZiI7IHRoZW4KICAgIGJyZWFrCiAgZmkKICBlY2hvICJFQ1Igbm90IHJlYWNoYWJsZSB5ZXQgKGF0dGVtcHQgJGF0dGVtcHQgb2YgNSksIHJldHJ5aW5nIGluIDEwIHMiCiAgc2xlZXAgMTAKZG9uZQoKIyAtLWhvc3RuYW1lOiB0aGUgcGFnZSBzaG93cyB0aGUgRUMyIGhvc3QgbmFtZSAobG9hZCBkaXN0cmlidXRpb24gaXMgdmlzaWJsZSkuCiMgUGFzc3dvcmRzIGFyZSBub3QgcGFzc2VkIGhlcmU6IHRoZSBhcHAgcmVhZHMgdGhlbSBmcm9tIFNlY3JldHMgTWFuYWdlciB3aXRoIHRoZSByb2xlLgpkb2NrZXIgcnVuIC0tZGV0YWNoIC0tbmFtZSBwaG9uZWh1YiAtLXJlc3RhcnQgdW5sZXNzLXN0b3BwZWQgXAogIC0tcHVibGlzaCAzMDAwOjMwMDAgXAogIC0taG9zdG5hbWUgIiQoaG9zdG5hbWUpIiBcCiAgLS1lbnYgQVdTX1JFR0lPTj0idXMtZWFzdC0xIiBcCiAgLS1lbnYgREJfSE9TVD0icGhvbmVodWItZGV2LWRiLmM1YjlxbjVrdHE1Yy51cy1lYXN0LTEucmRzLmFtYXpvbmF3cy5jb20iIFwKICAtLWVudiBEQl9QT1JUPSI1NDMyIiBcCiAgLS1lbnYgREJfTkFNRT0icGhvbmVzIiBcCiAgLS1lbnYgREJfU0VDUkVUX0FSTj0iYXJuOmF3czpzZWNyZXRzbWFuYWdlcjp1cy1lYXN0LTE6NTk1MzcyMTU3MTQ2OnNlY3JldDpyZHMhZGItY2IxODZhYmYtMDM5Zi00MzFhLWFkZGEtN2IyOTBjNDZkMDExLTJDVVJzSSIgXAogIC0tZW52IEFETUlOX1NFQ1JFVF9BUk49ImFybjphd3M6c2VjcmV0c21hbmFnZXI6dXMtZWFzdC0xOjU5NTM3MjE1NzE0NjpzZWNyZXQ6cGhvbmVodWItZGV2LWFkbWluLWNyZWRlbnRpYWxzLVBsVm1rZyIgXAogIC0tZW52IERCX1NTTD10cnVlIFwKICAtLWVudiBDT09LSUVfU0VDVVJFPWZhbHNlIFwKICAiNTk1MzcyMTU3MTQ2LmRrci5lY3IudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vcGhvbmVodWIvd2ViYXBwOmEwMTU1MTc5ZGU4MmNmZDVlZWM5ZDE4ODA4MDY4NjVkODZlZGE1YWYiCg==" -> null
+      - vpc_security_group_ids               = [
+          - "sg-0682764913c1ae474",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/xvda" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - encrypted                  = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 10 -> null
+              - volume_type                = "gp3" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - iam_instance_profile {
+          - name = "LabInstanceProfile" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "phonehub-dev-app"
+              - "Owner"       = "Sana"
+              - "Project"     = "phonehub"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "phonehub-dev-app"
+              - "Owner"       = "Sana"
+              - "Project"     = "phonehub"
+            } -> null
+        }
+    }
+
+  # module.database.aws_db_instance.this will be destroyed
+  - resource "aws_db_instance" "this" {
+      - address                               = "phonehub-dev-db.c5b9qn5ktq5c.us-east-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:us-east-1:595372157146:db:phonehub-dev-db" -> null
+      - auto_minor_version_upgrade            = false -> null
+      - availability_zone                     = "us-east-1b" -> null
+      - backup_retention_period               = 1 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "09:34-10:04" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = true -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "phones" -> null
+      - db_subnet_group_name                  = "phonehub-dev-db-subnets" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "phonehub-dev-db.c5b9qn5ktq5c.us-east-1.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "16.16" -> null
+      - engine_version_actual                 = "16.16" -> null
+      - final_snapshot_identifier             = "phonehub-dev-db-final-20261201-222955" -> null
+      - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-EMRTRRMOZM4F5FPHWOWRM2RR2Q" -> null
+      - identifier                            = "phonehub-dev-db" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 3000 -> null
+      - kms_key_id                            = "arn:aws:kms:us-east-1:595372157146:key/94ea62d3-0cb0-4f39-8d19-97064434f55f" -> null
+      - latest_restorable_time                = "2026-12-02T01:00:14Z" -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "tue:06:55-tue:07:25" -> null
+      - manage_master_user_password           = true -> null
+      - master_user_secret                    = [
+          - {
+              - kms_key_id    = "arn:aws:kms:us-east-1:595372157146:key/d024593f-d34b-477e-8224-5edd1ebe2a18"
+              - secret_arn    = "arn:aws:secretsmanager:us-east-1:595372157146:secret:rds!db-cb186abf-039f-431a-adda-7b290c46d011-2CURsI"
+              - secret_status = "active"
+            },
+        ] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-16" -> null
+      - parameter_group_name                  = "phonehub-dev-postgres16" -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-EMRTRRMOZM4F5FPHWOWRM2RR2Q" -> null
+      - skip_final_snapshot                   = false -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 125 -> null
+      - storage_type                          = "gp3" -> null
+      - tags                                  = {
+          - "Name" = "phonehub-dev-db"
+        } -> null
+      - tags_all                              = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - username                              = "phonehub" -> null
+      - vpc_security_group_ids                = [
+          - "sg-04fa699dd084d4a18",
+        ] -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.database.aws_db_parameter_group.this will be destroyed
+  - resource "aws_db_parameter_group" "this" {
+      - arn          = "arn:aws:rds:us-east-1:595372157146:pg:phonehub-dev-postgres16" -> null
+      - description  = "Managed by Terraform" -> null
+      - family       = "postgres16" -> null
+      - id           = "phonehub-dev-postgres16" -> null
+      - name         = "phonehub-dev-postgres16" -> null
+      - skip_destroy = false -> null
+      - tags         = {
+          - "Name" = "phonehub-dev-postgres16"
+        } -> null
+      - tags_all     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-postgres16"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - parameter {
+          - apply_method = "immediate" -> null
+          - name         = "log_connections" -> null
+          - value        = "1" -> null
+        }
+      - parameter {
+          - apply_method = "pending-reboot" -> null
+          - name         = "rds.force_ssl" -> null
+          - value        = "1" -> null
+        }
+    }
+
+  # module.database.aws_db_subnet_group.this will be destroyed
+  - resource "aws_db_subnet_group" "this" {
+      - arn                     = "arn:aws:rds:us-east-1:595372157146:subgrp:phonehub-dev-db-subnets" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "phonehub-dev-db-subnets" -> null
+      - name                    = "phonehub-dev-db-subnets" -> null
+      - subnet_ids              = [
+          - "subnet-048b29f5c176ca31a",
+          - "subnet-0d95706b6e0c4e8e5",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {
+          - "Name" = "phonehub-dev-db-subnets"
+        } -> null
+      - tags_all                = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db-subnets"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                  = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.database.aws_secretsmanager_secret.admin will be destroyed
+  - resource "aws_secretsmanager_secret" "admin" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg" -> null
+      - description                    = "First admin account of the store: {email, password}." -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg" -> null
+      - name                           = "phonehub-dev-admin-credentials" -> null
+      - recovery_window_in_days        = 0 -> null
+      - tags                           = {
+          - "Name" = "phonehub-dev-admin-credentials"
+        } -> null
+      - tags_all                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-admin-credentials"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.database.aws_secretsmanager_secret_version.admin will be destroyed
+  - resource "aws_secretsmanager_secret_version" "admin" {
+      - arn              = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg" -> null
+      - id               = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg|terraform-20261201222954114400000002" -> null
+      - secret_id        = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg" -> null
+      - secret_string    = (sensitive value) -> null
+      - secret_string_wo = (write-only attribute) -> null
+      - version_id       = "terraform-20261201222954114400000002" -> null
+      - version_stages   = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.database.random_password.admin will be destroyed
+  - resource "random_password" "admin" {
+      - bcrypt_hash      = (sensitive value) -> null
+      - id               = "none" -> null
+      - length           = 24 -> null
+      - lower            = true -> null
+      - min_lower        = 0 -> null
+      - min_numeric      = 0 -> null
+      - min_special      = 0 -> null
+      - min_upper        = 0 -> null
+      - number           = true -> null
+      - numeric          = true -> null
+      - override_special = "!#%*-_=+?" -> null
+      - result           = (sensitive value) -> null
+      - special          = true -> null
+      - upper            = true -> null
+    }
+
+  # module.load_balancer.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669" -> null
+      - arn_suffix                                                   = "app/phonehub-dev-alb/3951cd22eabd9669" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "phonehub-dev-alb-41360670.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = true -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "phonehub-dev-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - security_groups                                              = [
+          - "sg-0b1529b08ce089d15",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-0a56eb673d12d3c45",
+          - "subnet-0e45fe2457728b5eb",
+        ] -> null
+      - tags                                                         = {
+          - "Name" = "phonehub-dev-alb"
+        } -> null
+      - tags_all                                                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-alb"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                                                       = "vpc-080804d79f03cd68a" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - bucket  = "phonehub-dev-logs-7190e866" -> null
+          - enabled = true -> null
+          - prefix  = "alb" -> null
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-0a56eb673d12d3c45" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0e45fe2457728b5eb" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.load_balancer.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:595372157146:listener/app/phonehub-dev-alb/3951cd22eabd9669/f4b587912c78f423" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:595372157146:listener/app/phonehub-dev-alb/3951cd22eabd9669/f4b587912c78f423" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {
+          - "Name" = "phonehub-dev-http"
+        } -> null
+      - tags_all                                                            = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-http"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.load_balancer.aws_lb_target_group.app will be destroyed
+  - resource "aws_lb_target_group" "app" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100" -> null
+      - arn_suffix                         = "targetgroup/phonehub-dev-app-tg/4ad87e822ee99100" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "phonehub-dev-app-tg" -> null
+      - port                               = 3000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "phonehub-dev-app-tg"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-tg"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/api/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.network.aws_default_security_group.this will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group/sg-0a3334e93c1e5e16e" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0a3334e93c1e5e16e" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "595372157146" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "phonehub-dev-default-sg-unused"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-default-sg-unused"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                 = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_eip.nat["us-east-1a"] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-00ec743ada14a2577" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:595372157146:elastic-ip/eipalloc-00ec743ada14a2577" -> null
+      - association_id           = "eipassoc-07975f7ec22a2487e" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-00ec743ada14a2577" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0d91175e8202cb9c5" -> null
+      - private_dns              = "ip-10-20-1-70.ec2.internal" -> null
+      - private_ip               = "10.20.1.70" -> null
+      - public_dns               = "ec2-52-0-85-170.compute-1.amazonaws.com" -> null
+      - public_ip                = "52.0.85.170" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name" = "phonehub-dev-nat-eip-a"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-nat-eip-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc                      = true -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:595372157146:internet-gateway/igw-0ea55da66da847ae1" -> null
+      - id       = "igw-0ea55da66da847ae1" -> null
+      - owner_id = "595372157146" -> null
+      - tags     = {
+          - "Name" = "phonehub-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-igw"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id   = "vpc-080804d79f03cd68a" -> null
+    }
+
+  # module.network.aws_nat_gateway.this["us-east-1a"] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-00ec743ada14a2577" -> null
+      - association_id                     = "eipassoc-07975f7ec22a2487e" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-07b0a9b13882aa461" -> null
+      - network_interface_id               = "eni-0d91175e8202cb9c5" -> null
+      - private_ip                         = "10.20.1.70" -> null
+      - public_ip                          = "52.0.85.170" -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0a56eb673d12d3c45" -> null
+      - tags                               = {
+          - "Name" = "phonehub-dev-nat-a"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-nat-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+    }
+
+  # module.network.aws_route_table.app["us-east-1a"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:us-east-1:595372157146:route-table/rtb-041c4505b848904b8" -> null
+      - id               = "rtb-041c4505b848904b8" -> null
+      - owner_id         = "595372157146" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-07b0a9b13882aa461"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "phonehub-dev-app-rt-a"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-rt-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id           = "vpc-080804d79f03cd68a" -> null
+    }
+
+  # module.network.aws_route_table.app["us-east-1b"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:us-east-1:595372157146:route-table/rtb-0b8f7d23b3b8e0bf2" -> null
+      - id               = "rtb-0b8f7d23b3b8e0bf2" -> null
+      - owner_id         = "595372157146" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-07b0a9b13882aa461"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "phonehub-dev-app-rt-b"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-rt-b"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id           = "vpc-080804d79f03cd68a" -> null
+    }
+
+  # module.network.aws_route_table.db will be destroyed
+  - resource "aws_route_table" "db" {
+      - arn              = "arn:aws:ec2:us-east-1:595372157146:route-table/rtb-0b94bbf1527b72322" -> null
+      - id               = "rtb-0b94bbf1527b72322" -> null
+      - owner_id         = "595372157146" -> null
+      - propagating_vgws = [] -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Name" = "phonehub-dev-db-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db-rt"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id           = "vpc-080804d79f03cd68a" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:595372157146:route-table/rtb-08a032716461ae3a6" -> null
+      - id               = "rtb-08a032716461ae3a6" -> null
+      - owner_id         = "595372157146" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0ea55da66da847ae1"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "phonehub-dev-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-public-rt"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id           = "vpc-080804d79f03cd68a" -> null
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-044a9eb20ff4a4f43" -> null
+      - route_table_id = "rtb-041c4505b848904b8" -> null
+      - subnet_id      = "subnet-0fc09174c95d930c1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-051f666b0ff3da39a" -> null
+      - route_table_id = "rtb-0b8f7d23b3b8e0bf2" -> null
+      - subnet_id      = "subnet-0dc90fd92a0f981e0" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.db["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-08e7ab8322f0f7bda" -> null
+      - route_table_id = "rtb-0b94bbf1527b72322" -> null
+      - subnet_id      = "subnet-048b29f5c176ca31a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.db["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-0e7e49ccc9d31641d" -> null
+      - route_table_id = "rtb-0b94bbf1527b72322" -> null
+      - subnet_id      = "subnet-0d95706b6e0c4e8e5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-06f4d8b25a7bd7fab" -> null
+      - route_table_id = "rtb-08a032716461ae3a6" -> null
+      - subnet_id      = "subnet-0a56eb673d12d3c45" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-08cff198ec8bdc56d" -> null
+      - route_table_id = "rtb-08a032716461ae3a6" -> null
+      - subnet_id      = "subnet-0e45fe2457728b5eb" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_subnet.app["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-0fc09174c95d930c1" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.20.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0fc09174c95d930c1" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-app-a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.app["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-0dc90fd92a0f981e0" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0dc90fd92a0f981e0" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-b"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.db["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-048b29f5c176ca31a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.20.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-048b29f5c176ca31a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-db-a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.db["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-0d95706b6e0c4e8e5" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.22.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d95706b6e0c4e8e5" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-db-b"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db-b"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.public["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-0a56eb673d12d3c45" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0a56eb673d12d3c45" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-public-a"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.public["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:595372157146:subnet/subnet-0e45fe2457728b5eb" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0e45fe2457728b5eb" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "595372157146" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "phonehub-dev-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-public-b"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-080804d79f03cd68a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:595372157146:vpc/vpc-080804d79f03cd68a" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0f5c6bdcff680aeeb" -> null
+      - default_route_table_id               = "rtb-012b64ee04c87bb38" -> null
+      - default_security_group_id            = "sg-0a3334e93c1e5e16e" -> null
+      - dhcp_options_id                      = "dopt-0b4704c6c989e6ceb" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-080804d79f03cd68a" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-012b64ee04c87bb38" -> null
+      - owner_id                             = "595372157146" -> null
+      - tags                                 = {
+          - "Name" = "phonehub-dev-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-vpc"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc_endpoint.s3[0] will be destroyed
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-1:595372157146:vpc-endpoint/vpce-0c6717438d2d7bd0c" -> null
+      - cidr_blocks                = [
+          - "16.182.0.0/16",
+          - "54.231.0.0/16",
+          - "3.5.0.0/19",
+          - "52.216.0.0/15",
+          - "16.15.156.0/22",
+          - "16.15.96.0/20",
+          - "16.15.160.0/19",
+          - "18.34.0.0/19",
+          - "16.15.64.0/19",
+          - "3.2.103.0/24",
+          - "18.34.232.0/21",
+          - "16.15.192.0/18",
+          - "16.15.112.0/21",
+          - "16.15.120.0/22",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-0c6717438d2d7bd0c" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "595372157146" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "*"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-63a5400a" -> null
+      - private_dns_enabled        = false -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-041c4505b848904b8",
+          - "rtb-0b8f7d23b3b8e0bf2",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-1.s3" -> null
+      - service_region             = "us-east-1" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {
+          - "Name" = "phonehub-dev-s3-endpoint"
+        } -> null
+      - tags_all                   = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-s3-endpoint"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-080804d79f03cd68a" -> null
+        # (2 unchanged attributes hidden)
+
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+        }
+    }
+
+  # module.security.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group/sg-0b1529b08ce089d15" -> null
+      - description            = "Load balancer: web traffic from the internet" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Forward requests and health checks to the app instances"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0682764913c1ae474",
+                ]
+              - self             = false
+              - to_port          = 3000
+            },
+        ] -> null
+      - id                     = "sg-0b1529b08ce089d15" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from the internet"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "phonehub-dev-alb-sg" -> null
+      - owner_id               = "595372157146" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "phonehub-dev-alb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-alb-sg"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                 = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group/sg-0682764913c1ae474" -> null
+      - description            = "App instances: web traffic from the load balancer only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS to AWS APIs (ECR, Secrets Manager, SSM, S3)"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL to the database"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-04fa699dd084d4a18",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-0682764913c1ae474" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Application port from the load balancer only"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0b1529b08ce089d15",
+                ]
+              - self             = false
+              - to_port          = 3000
+            },
+        ] -> null
+      - name                   = "phonehub-dev-app-sg" -> null
+      - owner_id               = "595372157146" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "phonehub-dev-app-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-app-sg"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                 = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group/sg-04fa699dd084d4a18" -> null
+      - description            = "Database: PostgreSQL from the app instances only" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-04fa699dd084d4a18" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL from the app instances only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0682764913c1ae474",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "phonehub-dev-db-sg" -> null
+      - owner_id               = "595372157146" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "phonehub-dev-db-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "phonehub-dev-db-sg"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - vpc_id                 = "vpc-080804d79f03cd68a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.alb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-0686283ea41710a41" -> null
+      - description                  = "Forward requests and health checks to the app instances" -> null
+      - from_port                    = 3000 -> null
+      - id                           = "sgr-0686283ea41710a41" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0682764913c1ae474" -> null
+      - security_group_id            = "sg-0b1529b08ce089d15" -> null
+      - security_group_rule_id       = "sgr-0686283ea41710a41" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                      = 3000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_https will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_https" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-0095472e1b9c0ee66" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS to AWS APIs (ECR, Secrets Manager, SSM, S3)" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0095472e1b9c0ee66" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-0682764913c1ae474" -> null
+      - security_group_rule_id = "sgr-0095472e1b9c0ee66" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_to_db will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      - arn                          = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-008c809df375bb058" -> null
+      - description                  = "PostgreSQL to the database" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-008c809df375bb058" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-04fa699dd084d4a18" -> null
+      - security_group_id            = "sg-0682764913c1ae474" -> null
+      - security_group_rule_id       = "sgr-008c809df375bb058" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-0b50114cd31309267" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from the internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0b50114cd31309267" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-0b1529b08ce089d15" -> null
+      - security_group_rule_id = "sgr-0b50114cd31309267" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-0ea52fd592565d7e2" -> null
+      - description                  = "Application port from the load balancer only" -> null
+      - from_port                    = 3000 -> null
+      - id                           = "sgr-0ea52fd592565d7e2" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0b1529b08ce089d15" -> null
+      - security_group_id            = "sg-0682764913c1ae474" -> null
+      - security_group_rule_id       = "sgr-0ea52fd592565d7e2" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                      = 3000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:595372157146:security-group-rule/sgr-02461ab74b5da1b90" -> null
+      - description                  = "PostgreSQL from the app instances only" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-02461ab74b5da1b90" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0682764913c1ae474" -> null
+      - security_group_id            = "sg-04fa699dd084d4a18" -> null
+      - security_group_rule_id       = "sgr-02461ab74b5da1b90" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "Sana"
+          - "Project"     = "phonehub"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.storage.aws_s3_bucket_policy.this will be destroyed
+  - resource "aws_s3_bucket_policy" "this" {
+      - bucket = "phonehub-dev-logs-7190e866" -> null
+      - id     = "phonehub-dev-logs-7190e866" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::phonehub-dev-logs-7190e866/*",
+                          - "arn:aws:s3:::phonehub-dev-logs-7190e866",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::127311923021:root"
+                        }
+                      - Resource  = "arn:aws:s3:::phonehub-dev-logs-7190e866/alb/AWSLogs/595372157146/*"
+                      - Sid       = "AllowAlbAccessLogs"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+    }
+
+  # module.storage.awscc_s3_bucket.this will be destroyed
+  - resource "awscc_s3_bucket" "this" {
+      - abac_status                       = "Disabled" -> null
+      - arn                               = "arn:aws:s3:::phonehub-dev-logs-7190e866" -> null
+      - bucket_encryption                 = {
+          - server_side_encryption_configuration = [
+              - {
+                  - blocked_encryption_types          = {
+                      - encryption_type = [
+                          - "SSE-C",
+                        ] -> null
+                    } -> null
+                  - bucket_key_enabled                = false -> null
+                  - server_side_encryption_by_default = {
+                      - sse_algorithm = "AES256" -> null
+                    } -> null
+                },
+            ] -> null
+        } -> null
+      - bucket_name                       = "phonehub-dev-logs-7190e866" -> null
+      - domain_name                       = "phonehub-dev-logs-7190e866.s3.amazonaws.com" -> null
+      - dual_stack_domain_name            = "phonehub-dev-logs-7190e866.s3.dualstack.us-east-1.amazonaws.com" -> null
+      - id                                = "phonehub-dev-logs-7190e866" -> null
+      - lifecycle_configuration           = {
+          - rules                                  = [
+              - {
+                  - abort_incomplete_multipart_upload = {
+                      - days_after_initiation = 7 -> null
+                    } -> null
+                  - expiration_in_days                = 30 -> null
+                  - id                                = "expire-logs" -> null
+                  - noncurrent_version_expiration     = {
+                      - noncurrent_days = 7 -> null
+                    } -> null
+                  - status                            = "Enabled" -> null
+                    # (1 unchanged attribute hidden)
+                },
+            ] -> null
+          - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        } -> null
+      - metadata_configuration            = {
+          - annotation_table_configuration = {} -> null
+          - inventory_table_configuration  = {} -> null
+          - journal_table_configuration    = {} -> null
+        } -> null
+      - ownership_controls                = {
+          - rules = [
+              - {
+                  - object_ownership = "BucketOwnerEnforced" -> null
+                },
+            ] -> null
+        } -> null
+      - public_access_block_configuration = {
+          - block_public_acls       = true -> null
+          - block_public_policy     = true -> null
+          - ignore_public_acls      = true -> null
+          - restrict_public_buckets = true -> null
+        } -> null
+      - regional_domain_name              = "phonehub-dev-logs-7190e866.s3.us-east-1.amazonaws.com" -> null
+      - tags                              = [
+          - {
+              - key   = "Environment" -> null
+              - value = "dev" -> null
+            },
+          - {
+              - key   = "ManagedBy" -> null
+              - value = "Terraform" -> null
+            },
+          - {
+              - key   = "Name" -> null
+              - value = "phonehub-dev-logs" -> null
+            },
+          - {
+              - key   = "Owner" -> null
+              - value = "Sana" -> null
+            },
+          - {
+              - key   = "Project" -> null
+              - value = "phonehub" -> null
+            },
+        ] -> null
+      - versioning_configuration          = {
+          - status = "Enabled" -> null
+        } -> null
+      - website_url                       = "http://phonehub-dev-logs-7190e866.s3-website-us-east-1.amazonaws.com" -> null
+    }
+
+  # module.storage.random_id.suffix will be destroyed
+  - resource "random_id" "suffix" {
+      - b64_std     = "cZDoZg==" -> null
+      - b64_url     = "cZDoZg" -> null
+      - byte_length = 4 -> null
+      - dec         = "1905322086" -> null
+      - hex         = "7190e866" -> null
+      - id          = "cZDoZg" -> null
+    }
+
+Plan: 0 to add, 0 to change, 46 to destroy.
+
+Changes to Outputs:
+  - admin_secret_arn      = "arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg" -> null
+  - alb_security_group_id = "sg-0b1529b08ce089d15" -> null
+  - alb_url               = "http://phonehub-dev-alb-41360670.us-east-1.elb.amazonaws.com" -> null
+  - app_security_group_id = "sg-0682764913c1ae474" -> null
+  - app_subnet_ids        = [
+      - "subnet-0fc09174c95d930c1",
+      - "subnet-0dc90fd92a0f981e0",
+    ] -> null
+  - asg_name              = "phonehub-dev-app-asg" -> null
+  - db_address            = "phonehub-dev-db.c5b9qn5ktq5c.us-east-1.rds.amazonaws.com" -> null
+  - db_security_group_id  = "sg-04fa699dd084d4a18" -> null
+  - db_subnet_ids         = [
+      - "subnet-048b29f5c176ca31a",
+      - "subnet-0d95706b6e0c4e8e5",
+    ] -> null
+  - image                 = "595372157146.dkr.ecr.us-east-1.amazonaws.com/phonehub/webapp:a0155179de82cfd5eec9d1880806865d86eda5af" -> null
+  - logs_bucket_name      = "phonehub-dev-logs-7190e866" -> null
+  - nat_public_ips        = [
+      - "52.0.85.170",
+    ] -> null
+  - public_subnet_ids     = [
+      - "subnet-0a56eb673d12d3c45",
+      - "subnet-0e45fe2457728b5eb",
+    ] -> null
+  - vpc_id                = "vpc-080804d79f03cd68a" -> null
+module.database.aws_secretsmanager_secret_version.admin: Destroying... [id=arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg|terraform-20261201222954114400000002]
+module.network.aws_route_table_association.app["us-east-1a"]: Destroying... [id=rtbassoc-044a9eb20ff4a4f43]
+module.network.aws_default_security_group.this: Destroying... [id=sg-0a3334e93c1e5e16e]
+module.network.aws_route_table_association.db["us-east-1a"]: Destroying... [id=rtbassoc-08e7ab8322f0f7bda]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-0ea52fd592565d7e2]
+module.security.aws_vpc_security_group_egress_rule.app_https: Destroying... [id=sgr-0095472e1b9c0ee66]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-0b50114cd31309267]
+module.compute.aws_autoscaling_policy.cpu: Destroying... [id=phonehub-dev-cpu-target]
+module.network.aws_vpc_endpoint.s3[0]: Destroying... [id=vpce-0c6717438d2d7bd0c]
+module.load_balancer.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:listener/app/phonehub-dev-alb/3951cd22eabd9669/f4b587912c78f423]
+module.network.aws_default_security_group.this: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-0686283ea41710a41]
+module.database.aws_secretsmanager_secret_version.admin: Destruction complete after 0s
+module.network.aws_route_table_association.public["us-east-1a"]: Destroying... [id=rtbassoc-06f4d8b25a7bd7fab]
+module.load_balancer.aws_lb_listener.http: Destruction complete after 1s
+module.network.aws_route_table_association.app["us-east-1b"]: Destroying... [id=rtbassoc-051f666b0ff3da39a]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-008c809df375bb058]
+module.security.aws_vpc_security_group_egress_rule.app_https: Destruction complete after 1s
+module.network.aws_route_table_association.db["us-east-1b"]: Destroying... [id=rtbassoc-0e7e49ccc9d31641d]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-02461ab74b5da1b90]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 1s
+module.network.aws_route_table_association.public["us-east-1b"]: Destroying... [id=rtbassoc-08cff198ec8bdc56d]
+module.compute.aws_autoscaling_policy.cpu: Destruction complete after 1s
+module.database.random_password.admin: Destroying... [id=none]
+module.database.random_password.admin: Destruction complete after 0s
+module.load_balancer.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:loadbalancer/app/phonehub-dev-alb/3951cd22eabd9669]
+module.network.aws_route_table_association.app["us-east-1a"]: Destruction complete after 1s
+module.compute.aws_autoscaling_group.app: Destroying... [id=phonehub-dev-app-asg]
+module.network.aws_route_table_association.db["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route_table_association.app["us-east-1b"]: Destruction complete after 0s
+module.network.aws_route_table_association.public["us-east-1a"]: Destruction complete after 1s
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 0s
+module.network.aws_route_table_association.db["us-east-1b"]: Destruction complete after 0s
+module.network.aws_route_table.db: Destroying... [id=rtb-0b94bbf1527b72322]
+module.network.aws_route_table_association.public["us-east-1b"]: Destruction complete after 0s
+module.network.aws_route_table.public: Destroying... [id=rtb-08a032716461ae3a6]
+module.network.aws_route_table.db: Destruction complete after 1s
+module.network.aws_route_table.public: Destruction complete after 1s
+module.network.aws_vpc_endpoint.s3[0]: Destruction complete after 6s
+module.network.aws_route_table.app["us-east-1b"]: Destroying... [id=rtb-0b8f7d23b3b8e0bf2]
+module.network.aws_route_table.app["us-east-1a"]: Destroying... [id=rtb-041c4505b848904b8]
+module.network.aws_route_table.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_route_table.app["us-east-1a"]: Destruction complete after 1s
+module.network.aws_nat_gateway.this["us-east-1a"]: Destroying... [id=nat-07b0a9b13882aa461]
+module.load_balancer.aws_lb.this: Destruction complete after 10s
+module.storage.aws_s3_bucket_policy.this: Destroying... [id=phonehub-dev-logs-7190e866]
+module.security.aws_security_group.alb: Destroying... [id=sg-0b1529b08ce089d15]
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 00m10s elapsed]
+module.storage.aws_s3_bucket_policy.this: Destruction complete after 0s
+module.storage.awscc_s3_bucket.this: Destroying... [id=phonehub-dev-logs-7190e866]
+module.security.aws_security_group.alb: Destruction complete after 1s
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-07b0a9b13882aa461, 00m10s elapsed]
+module.storage.awscc_s3_bucket.this: Destruction complete after 6s
+module.storage.random_id.suffix: Destroying... [id=cZDoZg]
+module.storage.random_id.suffix: Destruction complete after 0s
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 00m20s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-07b0a9b13882aa461, 00m20s elapsed]
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 00m30s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-07b0a9b13882aa461, 00m30s elapsed]
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 00m40s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-07b0a9b13882aa461, 00m40s elapsed]
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 00m50s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-07b0a9b13882aa461, 00m50s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Destruction complete after 52s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-0ea55da66da847ae1]
+module.network.aws_subnet.public["us-east-1b"]: Destroying... [id=subnet-0e45fe2457728b5eb]
+module.network.aws_eip.nat["us-east-1a"]: Destroying... [id=eipalloc-00ec743ada14a2577]
+module.network.aws_subnet.public["us-east-1a"]: Destroying... [id=subnet-0a56eb673d12d3c45]
+module.network.aws_internet_gateway.this: Destruction complete after 1s
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 01m00s elapsed]
+module.network.aws_subnet.public["us-east-1b"]: Destruction complete after 1s
+module.network.aws_subnet.public["us-east-1a"]: Destruction complete after 1s
+module.network.aws_eip.nat["us-east-1a"]: Destruction complete after 2s
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 01m10s elapsed]
+module.compute.aws_autoscaling_group.app: Still destroying... [id=phonehub-dev-app-asg, 01m20s elapsed]
+module.compute.aws_autoscaling_group.app: Destruction complete after 1m29s
+module.network.aws_subnet.app["us-east-1b"]: Destroying... [id=subnet-0dc90fd92a0f981e0]
+module.network.aws_subnet.app["us-east-1a"]: Destroying... [id=subnet-0fc09174c95d930c1]
+module.load_balancer.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:595372157146:targetgroup/phonehub-dev-app-tg/4ad87e822ee99100]
+module.compute.aws_launch_template.app: Destroying... [id=lt-07d570399e3efd631]
+module.compute.aws_launch_template.app: Destruction complete after 0s
+module.database.aws_secretsmanager_secret.admin: Destroying... [id=arn:aws:secretsmanager:us-east-1:595372157146:secret:phonehub-dev-admin-credentials-PlVmkg]
+module.security.aws_security_group.app: Destroying... [id=sg-0682764913c1ae474]
+module.database.aws_db_instance.this: Destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q]
+module.load_balancer.aws_lb_target_group.app: Destruction complete after 0s
+module.network.aws_subnet.app["us-east-1a"]: Destruction complete after 1s
+module.network.aws_subnet.app["us-east-1b"]: Destruction complete after 1s
+module.database.aws_secretsmanager_secret.admin: Destruction complete after 1s
+module.security.aws_security_group.app: Destruction complete after 1s
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 00m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 00m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 00m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 00m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 00m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 01m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 02m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 03m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 04m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 05m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-EMRTRRMOZM4F5FPHWOWRM2RR2Q, 06m50s elapsed]
+module.database.aws_db_instance.this: Destruction complete after 6m55s
+module.security.aws_security_group.db: Destroying... [id=sg-04fa699dd084d4a18]
+module.database.aws_db_parameter_group.this: Destroying... [id=phonehub-dev-postgres16]
+module.database.aws_db_subnet_group.this: Destroying... [id=phonehub-dev-db-subnets]
+module.database.aws_db_parameter_group.this: Destruction complete after 1s
+module.database.aws_db_subnet_group.this: Destruction complete after 1s
+module.network.aws_subnet.db["us-east-1b"]: Destroying... [id=subnet-0d95706b6e0c4e8e5]
+module.network.aws_subnet.db["us-east-1a"]: Destroying... [id=subnet-048b29f5c176ca31a]
+module.network.aws_subnet.db["us-east-1a"]: Destruction complete after 2s
+module.security.aws_security_group.db: Destruction complete after 3s
+module.network.aws_subnet.db["us-east-1b"]: Destruction complete after 2s
+module.network.aws_vpc.this: Destroying... [id=vpc-080804d79f03cd68a]
+module.network.aws_vpc.this: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 46 destroyed.
+exit code: 0, finished 02:12:27
